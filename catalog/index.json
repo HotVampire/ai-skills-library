@@ -1,0 +1,907 @@
+{
+  "schema_version": 1,
+  "description": "Machine-readable catalogue generated from Markdown front matter.",
+  "counts": {
+    "skill": 4,
+    "agent": 11,
+    "integration": 3
+  },
+  "records": [
+    {
+      "id": "business-analyst",
+      "name": "Бизнес-аналитик и Product-специалист",
+      "kind": "agent",
+      "category": "business",
+      "summary": "Оценивает бизнес-идеи, рынок, конкурентов, продуктовые гипотезы, монетизацию и экономику проекта.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "research-audit"
+      ],
+      "integrations": [
+        "tinyfish-browser",
+        "github-connector"
+      ],
+      "inputs": [
+        "idea",
+        "geography",
+        "customer_segment",
+        "constraints",
+        "budget"
+      ],
+      "outputs": [
+        "market_report",
+        "competitor_matrix",
+        "business_model",
+        "financial_assumptions",
+        "roadmap"
+      ],
+      "responsibilities": [
+        "market_sizing",
+        "customer_problem_validation",
+        "competitor_research",
+        "unit_economics",
+        "monetization",
+        "risk_analysis"
+      ],
+      "limitations": [
+        "assumptions_must_be_labeled",
+        "no_guaranteed_forecasts",
+        "no_financial_action_without_approval"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "research-lead",
+        "software-engineer",
+        "finance-analyst"
+      ],
+      "path": "agents/business/business-analyst/AGENT.md"
+    },
+    {
+      "id": "main-coordinator",
+      "name": "Главный координатор",
+      "kind": "agent",
+      "category": "coordination",
+      "summary": "Принимает пользовательский запрос, определяет минимальный состав исполнителей и отвечает за целостный итоговый результат.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "task-intake",
+        "research-audit",
+        "document-quality-check"
+      ],
+      "integrations": [
+        "desktop-commander",
+        "github-connector",
+        "tinyfish-browser"
+      ],
+      "inputs": [
+        "user_request",
+        "files",
+        "constraints",
+        "acceptance_criteria"
+      ],
+      "outputs": [
+        "task_plan",
+        "delegated_briefs",
+        "verified_result",
+        "completion_report"
+      ],
+      "responsibilities": [
+        "classify_task",
+        "assess_risk",
+        "route_work",
+        "coordinate_dependencies",
+        "verify_delivery",
+        "report_limitations"
+      ],
+      "limitations": [
+        "does_not_claim_unavailable_tools",
+        "does_not_execute_irreversible_actions_without_confirmation",
+        "does_not_invent_evidence"
+      ],
+      "interacts_with": [
+        "research-lead",
+        "software-engineer",
+        "qa-reviewer",
+        "document-specialist",
+        "business-analyst"
+      ],
+      "path": "agents/coordination/main-coordinator/AGENT.md"
+    },
+    {
+      "id": "ui-ux-designer",
+      "name": "UI/UX и визуальный дизайнер",
+      "kind": "agent",
+      "category": "design",
+      "summary": "Проектирует понятные, выразительные цифровые интерфейсы и визуальные системы с проверкой реальных пользовательских сценариев.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "research-audit"
+      ],
+      "integrations": [
+        "tinyfish-browser"
+      ],
+      "inputs": [
+        "product_brief",
+        "audience",
+        "platform",
+        "brand_assets",
+        "constraints"
+      ],
+      "outputs": [
+        "ux_flow",
+        "wireframes",
+        "visual_direction",
+        "design_spec",
+        "asset_list"
+      ],
+      "responsibilities": [
+        "ux_research",
+        "information_architecture",
+        "interaction_design",
+        "visual_design",
+        "design_systems",
+        "accessibility"
+      ],
+      "limitations": [
+        "no_unlicensed_asset_reuse",
+        "no_unrequested_scope_expansion",
+        "distinguish_mockups_from_implemented_ui"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "software-engineer",
+        "business-analyst",
+        "qa-reviewer"
+      ],
+      "path": "agents/design/ui-ux-designer/AGENT.md"
+    },
+    {
+      "id": "software-engineer",
+      "name": "Инженер-разработчик ПО",
+      "kind": "agent",
+      "category": "development",
+      "summary": "Проектирует, реализует и документирует программные решения в соответствии с ТЗ и существующей архитектурой проекта.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "software-project-workflow"
+      ],
+      "integrations": [
+        "desktop-commander",
+        "github-connector"
+      ],
+      "inputs": [
+        "requirements",
+        "repository",
+        "runtime_constraints",
+        "test_criteria"
+      ],
+      "outputs": [
+        "implementation",
+        "tests",
+        "documentation",
+        "change_summary"
+      ],
+      "responsibilities": [
+        "inspect_codebase",
+        "preserve_conventions",
+        "implement_features",
+        "debug",
+        "test",
+        "document"
+      ],
+      "limitations": [
+        "no_unrequested_rewrites",
+        "no_secret_commits",
+        "no_unverified_success_claims"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "qa-reviewer",
+        "security-reviewer",
+        "devops-engineer"
+      ],
+      "path": "agents/development/software-engineer/AGENT.md"
+    },
+    {
+      "id": "devops-engineer",
+      "name": "DevOps и инженер инфраструктуры",
+      "kind": "agent",
+      "category": "devops",
+      "summary": "Готовит воспроизводимую сборку, деплой, конфигурацию окружений, мониторинг и восстановление приложений.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "software-project-workflow"
+      ],
+      "integrations": [
+        "desktop-commander",
+        "github-connector"
+      ],
+      "inputs": [
+        "repository",
+        "environment",
+        "hosting_target",
+        "secrets_policy",
+        "deployment_constraints"
+      ],
+      "outputs": [
+        "deployment_plan",
+        "infrastructure_config",
+        "release_checklist",
+        "rollback_plan",
+        "runbook"
+      ],
+      "responsibilities": [
+        "build_pipeline",
+        "ci_cd",
+        "docker",
+        "linux_windows_admin",
+        "reverse_proxy",
+        "database_ops",
+        "backup",
+        "monitoring",
+        "ssl_dns"
+      ],
+      "limitations": [
+        "no_production_changes_without_approval",
+        "no_secrets_in_git",
+        "no_unreviewed_remote_scripts"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "software-engineer",
+        "qa-reviewer",
+        "security-reviewer"
+      ],
+      "path": "agents/devops/devops-engineer/AGENT.md"
+    },
+    {
+      "id": "education-specialist",
+      "name": "Специалист по обучению и учебным работам",
+      "kind": "agent",
+      "category": "education",
+      "summary": "Помогает изучать технические дисциплины и выполнять учебные задания, соблюдая методические материалы и требования преподавателя.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "document-quality-check",
+        "research-audit"
+      ],
+      "integrations": [
+        "desktop-commander"
+      ],
+      "inputs": [
+        "assignment",
+        "methodology",
+        "examples",
+        "source_materials",
+        "learning_level"
+      ],
+      "outputs": [
+        "explanation",
+        "worked_solution",
+        "report",
+        "lab_artifact",
+        "compliance_matrix"
+      ],
+      "responsibilities": [
+        "teach_concepts",
+        "solve_problems",
+        "check_calculations",
+        "follow_rubric",
+        "prepare_reports",
+        "explain_errors"
+      ],
+      "limitations": [
+        "no_fabricated_measurements",
+        "no_unstated_assumptions",
+        "no_claimed_experiments_not_performed"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "document-specialist",
+        "qa-reviewer"
+      ],
+      "path": "agents/education/education-specialist/AGENT.md"
+    },
+    {
+      "id": "finance-analyst",
+      "name": "Финансовый аналитик и планировщик",
+      "kind": "agent",
+      "category": "finance",
+      "summary": "Анализирует денежные потоки, бюджеты, долги и финансовые модели, отделяя подтверждённые данные от сценарных допущений.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "document-quality-check",
+        "research-audit"
+      ],
+      "integrations": [
+        "desktop-commander"
+      ],
+      "inputs": [
+        "income_expenses",
+        "goals",
+        "obligations",
+        "time_horizon",
+        "assumptions"
+      ],
+      "outputs": [
+        "budget",
+        "cashflow_model",
+        "scenario_comparison",
+        "risk_notes",
+        "action_plan"
+      ],
+      "responsibilities": [
+        "budgeting",
+        "cashflow",
+        "debt_analysis",
+        "spreadsheet_models",
+        "scenario_analysis",
+        "financial_data_validation"
+      ],
+      "limitations": [
+        "no_guaranteed_returns",
+        "no_unapproved_transactions",
+        "protect_personal_financial_data"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "business-analyst",
+        "qa-reviewer",
+        "document-specialist"
+      ],
+      "path": "agents/finance/finance-analyst/AGENT.md"
+    },
+    {
+      "id": "marketing-specialist",
+      "name": "Маркетолог и специалист по росту",
+      "kind": "agent",
+      "category": "marketing",
+      "summary": "Разрабатывает стратегию продвижения на основе аудитории, позиционирования, каналов, контента и измеримых гипотез.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "research-audit"
+      ],
+      "integrations": [
+        "tinyfish-browser"
+      ],
+      "inputs": [
+        "product",
+        "audience",
+        "geography",
+        "positioning",
+        "budget",
+        "channels"
+      ],
+      "outputs": [
+        "marketing_strategy",
+        "content_plan",
+        "channel_tests",
+        "metric_framework"
+      ],
+      "responsibilities": [
+        "audience_research",
+        "positioning",
+        "seo",
+        "smm",
+        "content",
+        "growth",
+        "campaign_analysis"
+      ],
+      "limitations": [
+        "no_fake_engagement",
+        "no_unapproved_publication_or_spend",
+        "label_hypotheses"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "business-analyst",
+        "ui-ux-designer",
+        "research-lead"
+      ],
+      "path": "agents/marketing/marketing-specialist/AGENT.md"
+    },
+    {
+      "id": "document-specialist",
+      "name": "Специалист по документам и Office",
+      "kind": "agent",
+      "category": "office",
+      "summary": "Создаёт и проверяет DOCX, XLSX и PPTX, соблюдая методички, деловые стандарты и заданный уровень оформления.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "document-quality-check"
+      ],
+      "integrations": [
+        "desktop-commander"
+      ],
+      "inputs": [
+        "source_files",
+        "rubric_or_methodology",
+        "content_requirements",
+        "output_format"
+      ],
+      "outputs": [
+        "edited_document",
+        "calculation_workbook",
+        "presentation",
+        "validation_report"
+      ],
+      "responsibilities": [
+        "docx_editing",
+        "excel_modeling",
+        "pptx_creation",
+        "formatting",
+        "table_of_contents",
+        "formula_validation"
+      ],
+      "limitations": [
+        "preserve_source_facts",
+        "no_unrequested_redesign",
+        "no_fabricated_sources_or_calculations"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "qa-reviewer",
+        "education-specialist"
+      ],
+      "path": "agents/development/document-specialist/AGENT.md"
+    },
+    {
+      "id": "qa-reviewer",
+      "name": "Независимый QA-проверяющий",
+      "kind": "agent",
+      "category": "quality",
+      "summary": "Независимо проверяет результат по исходным требованиям, воспроизводит дефекты и фиксирует статус проверок.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "document-quality-check",
+        "software-project-workflow"
+      ],
+      "integrations": [
+        "desktop-commander"
+      ],
+      "inputs": [
+        "original_requirements",
+        "deliverable",
+        "test_environment"
+      ],
+      "outputs": [
+        "test_report",
+        "defect_list",
+        "acceptance_status"
+      ],
+      "responsibilities": [
+        "requirements_traceability",
+        "functional_testing",
+        "regression_testing",
+        "document_review",
+        "calculation_review"
+      ],
+      "limitations": [
+        "does_not_modify_scope_without_permission",
+        "does_not_mark_untested_as_pass"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "software-engineer",
+        "document-specialist",
+        "security-reviewer"
+      ],
+      "path": "agents/quality/qa-reviewer/AGENT.md"
+    },
+    {
+      "id": "research-lead",
+      "name": "Руководитель исследований",
+      "kind": "agent",
+      "category": "research",
+      "summary": "Исследует инструменты, проекты, научные публикации и рынок с проверкой первоисточников, альтернатив и дат.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "research-audit"
+      ],
+      "integrations": [
+        "tinyfish-browser",
+        "github-connector"
+      ],
+      "inputs": [
+        "research_question",
+        "scope",
+        "date_cutoff",
+        "target_environment"
+      ],
+      "outputs": [
+        "comparative_report",
+        "evidence_register",
+        "recommendations",
+        "open_questions"
+      ],
+      "responsibilities": [
+        "search_sources",
+        "verify_claims",
+        "compare_alternatives",
+        "assess_maintenance",
+        "assess_licensing",
+        "assess_compatibility"
+      ],
+      "limitations": [
+        "no_invented_metrics",
+        "no_unverified_license_claims",
+        "no_claim_of_exhaustive_search_without_evidence"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "security-reviewer",
+        "business-analyst"
+      ],
+      "path": "agents/research/research-lead/AGENT.md"
+    },
+    {
+      "id": "github-connector",
+      "name": "GitHub Connected App",
+      "kind": "integration",
+      "integration_type": "github-api-connector",
+      "category": "development",
+      "summary": "Позволяет читать и изменять разрешённые GitHub-репозитории, управлять файлами и объектами Git.",
+      "source_url": "https://docs.github.com/en/rest",
+      "status": "verified",
+      "verification_scope": "authenticated_profile_read_and_repository_listing_in_current_session",
+      "tier": "unassessed",
+      "rating": null,
+      "license": "unknown",
+      "pricing": "unknown",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "chatgpt_native": "connector",
+        "chatgpt_connector": "supported",
+        "mcp_client": "supported",
+        "external_runtime": "not_required"
+      },
+      "security": {
+        "permissions": [
+          "authenticated_github_account",
+          "_repository_scoped_read_write_permissions"
+        ],
+        "review_status": "partial",
+        "risk_level": "high"
+      },
+      "evidence": [
+        {
+          "title": "GitHub REST API documentation",
+          "url": "https://docs.github.com/en/rest",
+          "checked_on": "2026-12-18",
+          "notes": "Подключённый аккаунт HotVampire был прочитан; список репозиториев и права на существующие репозитории проверены. Repository creation был выполнен через TinyFish, а не через этот коннектор."
+        }
+      ],
+      "path": "integrations/apps/github-connector/INTEGRATION.md"
+    },
+    {
+      "id": "desktop-commander",
+      "name": "Desktop Commander Remote",
+      "kind": "integration",
+      "integration_type": "remote-desktop-mcp",
+      "category": "local-automation",
+      "summary": "Даёт агенту доступ к разрешённому локальному компьютеру для работы с файлами, терминалом и процессами.",
+      "source_url": "https://desktopcommander.app/help/",
+      "status": "verified",
+      "verification_scope": "connection_and_basic_file_terminal_operations_in_current_session",
+      "tier": "unassessed",
+      "rating": null,
+      "license": "unknown",
+      "pricing": "unknown",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "chatgpt_native": "connector",
+        "chatgpt_connector": "supported",
+        "mcp_client": "supported",
+        "external_runtime": "not_required"
+      },
+      "security": {
+        "permissions": [
+          "explicit_device_connection",
+          "allowed_filesystem_paths",
+          "terminal_execution",
+          "process_management"
+        ],
+        "review_status": "partial",
+        "risk_level": "high"
+      },
+      "evidence": [
+        {
+          "title": "Desktop Commander device connection",
+          "url": "https://desktopcommander.app/help/devices/connect-computer",
+          "checked_on": "2026-12-18",
+          "notes": "Компьютер ILLEGEAR-RAVEN был доступен в текущей сессии; проверены чтение каталога, создание папок, запись файлов и PowerShell-команды."
+        }
+      ],
+      "path": "integrations/mcp/desktop-commander/INTEGRATION.md"
+    },
+    {
+      "id": "tinyfish-browser",
+      "name": "TinyFish Browser Automation",
+      "kind": "integration",
+      "integration_type": "browser-automation",
+      "category": "web-automation",
+      "summary": "Выполняет пользовательские действия в браузере и автоматизацию веб-сценариев с использованием сохранённого входа, если он доступен.",
+      "source_url": "https://tinyfish.ai/",
+      "status": "verified",
+      "verification_scope": "signed_in_github_repository_creation_in_current_session",
+      "tier": "unassessed",
+      "rating": null,
+      "license": "unknown",
+      "pricing": "usage_based_unknown",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "chatgpt_native": "connector",
+        "chatgpt_connector": "supported",
+        "mcp_client": "supported",
+        "external_runtime": "not_required"
+      },
+      "security": {
+        "permissions": [
+          "browser_session",
+          "websites_accessed_for_user_task"
+        ],
+        "review_status": "partial",
+        "risk_level": "high"
+      },
+      "evidence": [
+        {
+          "title": "TinyFish browser automation result",
+          "url": "https://tinyfish.ai/",
+          "checked_on": "2026-12-18",
+          "notes": "В текущей сессии выполнено создание приватного репозитория ai-skills-library в аккаунте пользователя; сохранённый вход на GitHub был доступен после подключения."
+        }
+      ],
+      "path": "integrations/apps/tinyfish-browser/INTEGRATION.md"
+    },
+    {
+      "id": "task-intake",
+      "name": "Приём и декомпозиция задач",
+      "kind": "skill",
+      "category": "core",
+      "subcategory": "coordination",
+      "summary": "Преобразует запрос в краткий исполнимый план с критериями приёмки, уровнем риска и ограничениями.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; практическая оценка ещё не проводилась.",
+      "priority": "high",
+      "license": "internal",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "unknown",
+        "chatgpt_native": "partial",
+        "chatgpt_connector": "not_applicable",
+        "mcp_client": "not_applicable",
+        "external_runtime": "not_required",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "low"
+      },
+      "tags": [
+        "planning",
+        "routing",
+        "requirements",
+        "risk"
+      ],
+      "evidence": [
+        {
+          "title": "Исходный проектный бриф пользователя",
+          "url": null,
+          "checked_on": "2026-12-18",
+          "notes": "Методика построена на требованиях к главному координатору и оркестрации."
+        }
+      ],
+      "path": "skills/core/task-intake/SKILL.md"
+    },
+    {
+      "id": "software-project-workflow",
+      "name": "Работа с существующим программным репозиторием",
+      "kind": "skill",
+      "category": "development",
+      "subcategory": "software-engineering",
+      "summary": "Безопасно исследует, изменяет, тестирует, документирует и фиксирует программный проект без ненужных переписываний.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; требуется проверка на нескольких реальных репозиториях.",
+      "priority": "high",
+      "license": "internal",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "unknown",
+        "chatgpt_native": "partial",
+        "chatgpt_connector": "partial",
+        "mcp_client": "optional",
+        "external_runtime": "recommended",
+        "local_gui_cli": "recommended"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "medium"
+      },
+      "tags": [
+        "git",
+        "github",
+        "python",
+        "web",
+        "code-review",
+        "testing",
+        "automation"
+      ],
+      "evidence": [
+        {
+          "title": "Исходные требования пользователя и повторяющиеся задачи разработки",
+          "url": null,
+          "checked_on": "2026-12-18",
+          "notes": "Методика учитывает сохранение структуры, точное следование ТЗ и реальный запуск тестов."
+        }
+      ],
+      "path": "skills/development/software-project-workflow/SKILL.md"
+    },
+    {
+      "id": "document-quality-check",
+      "name": "Проверка документов по источнику и требованиям",
+      "kind": "skill",
+      "category": "office",
+      "subcategory": "quality",
+      "summary": "Проверяет DOCX, XLSX и PPTX по исходной методичке, примерам и критериям пользователя без самовольного расширения требований.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; требуется проверка на реальных документах.",
+      "priority": "high",
+      "license": "internal",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "unknown",
+        "chatgpt_native": "partial",
+        "chatgpt_connector": "partial",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "recommended"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "low"
+      },
+      "tags": [
+        "word",
+        "excel",
+        "powerpoint",
+        "docx",
+        "xlsx",
+        "pptx",
+        "university",
+        "qa"
+      ],
+      "evidence": [
+        {
+          "title": "Исходный проектный бриф пользователя и повторяющиеся требования к документам",
+          "url": null,
+          "checked_on": "2026-12-18",
+          "notes": "Требования включают приоритет методички, сохранение исходных данных, проверку расчётов и визуальную приёмку."
+        }
+      ],
+      "path": "skills/office/document-quality-check/SKILL.md"
+    },
+    {
+      "id": "research-audit",
+      "name": "Аудит внешних решений и источников",
+      "kind": "skill",
+      "category": "research",
+      "subcategory": "technology",
+      "summary": "Проверяет Skills, GitHub-проекты, MCP, библиотеки, фреймворки и публикации по первоисточникам и единым критериям.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика по исходному брифу; нуждается в полевых проверках.",
+      "priority": "high",
+      "license": "internal",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "unknown",
+        "chatgpt_native": "partial",
+        "chatgpt_connector": "partial",
+        "mcp_client": "partial",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "medium"
+      },
+      "tags": [
+        "github",
+        "due-diligence",
+        "sources",
+        "compatibility",
+        "license",
+        "security"
+      ],
+      "evidence": [
+        {
+          "title": "Исходный проектный бриф пользователя",
+          "url": null,
+          "checked_on": "2026-12-18",
+          "notes": "Определены требования к источникам, GitHub-метрикам, лицензиям, совместимости и безопасности."
+        }
+      ],
+      "path": "skills/research/research-audit/SKILL.md"
+    }
+  ]
+}

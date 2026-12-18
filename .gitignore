@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Research working files
+research/_temp/
+research/_downloads/
+*.tmp
+*.log
+
+# Office temporary files
+~$*.docx
+~$*.xlsx
+~$*.pptx
