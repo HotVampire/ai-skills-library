@@ -2,7 +2,7 @@
 
 > Автоматически сгенерированный индекс. Не редактируй вручную; обнови исходную карточку и запусти scripts/build_catalog.py.
 
-**Записей:** 18 · Skills: 4 · Агенты: 11 · Интеграции: 3
+**Записей:** 19 · Skills: 4 · Агенты: 12 · Интеграции: 3
 
 ## Skills
 
@@ -28,6 +28,7 @@
 | [Специалист по документам и Office](agents/development/document-specialist/AGENT.md) | office | draft | document-quality-check |
 | [Независимый QA-проверяющий](agents/quality/qa-reviewer/AGENT.md) | quality | draft | document-quality-check, software-project-workflow |
 | [Руководитель исследований](agents/research/research-lead/AGENT.md) | research | draft | research-audit |
+| [Специалист по безопасности](agents/quality/security-reviewer/AGENT.md) | security | draft | research-audit, software-project-workflow |
 
 ## MCP, приложения, API и плагины
 

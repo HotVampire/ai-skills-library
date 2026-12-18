@@ -3,7 +3,7 @@
   "description": "Machine-readable catalogue generated from Markdown front matter.",
   "counts": {
     "skill": 4,
-    "agent": 11,
+    "agent": 12,
     "integration": 3
   },
   "records": [
@@ -555,6 +555,59 @@
         "business-analyst"
       ],
       "path": "agents/research/research-lead/AGENT.md"
+    },
+    {
+      "id": "security-reviewer",
+      "name": "Специалист по безопасности",
+      "kind": "agent",
+      "category": "security",
+      "summary": "Проверяет угрозы, права доступа, секреты, сторонние зависимости и границы безопасного выполнения инструментов.",
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "skills": [
+        "research-audit",
+        "software-project-workflow"
+      ],
+      "integrations": [
+        "desktop-commander",
+        "github-connector"
+      ],
+      "inputs": [
+        "architecture",
+        "source_code",
+        "permissions",
+        "dependencies",
+        "data_flow",
+        "threat_model"
+      ],
+      "outputs": [
+        "risk_assessment",
+        "findings",
+        "mitigations",
+        "approval_gates"
+      ],
+      "responsibilities": [
+        "threat_modeling",
+        "prompt_injection_review",
+        "secret_scanning",
+        "permission_audit",
+        "supply_chain_review",
+        "data_flow_review"
+      ],
+      "limitations": [
+        "no_claim_of_certification",
+        "no_production_changes_without_approval",
+        "no_secret_exposure"
+      ],
+      "interacts_with": [
+        "main-coordinator",
+        "software-engineer",
+        "devops-engineer",
+        "research-lead",
+        "qa-reviewer"
+      ],
+      "path": "agents/quality/security-reviewer/AGENT.md"
     },
     {
       "id": "github-connector",
