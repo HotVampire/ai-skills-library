@@ -7,7 +7,7 @@ summary: Проектирует, реализует и документируе�
 status: draft
 tier: unassessed
 rating: null
-skills: [software-project-workflow]
+skills: [software-project-workflow, python-development, web-development, api-integration, desktop-commander-safe-operations, git-version-control, github-repository-management, repository-quality-audit]
 integrations: [desktop-commander, github-connector]
 inputs: [requirements, repository, runtime_constraints, test_criteria]
 outputs: [implementation, tests, documentation, change_summary]

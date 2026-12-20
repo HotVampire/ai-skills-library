@@ -7,7 +7,7 @@ summary: Создаёт и проверяет DOCX, XLSX и PPTX, соблюда
 status: draft
 tier: unassessed
 rating: null
-skills: [document-quality-check]
+skills: [document-quality-check, editorial-quality-review, rubric-driven-education, qa-test-planning]
 integrations: [desktop-commander]
 inputs: [source_files, rubric_or_methodology, content_requirements, output_format]
 outputs: [edited_document, calculation_workbook, presentation, validation_report]

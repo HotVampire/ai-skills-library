@@ -7,7 +7,7 @@ summary: Готовит воспроизводимую сборку, депло�
 status: draft
 tier: unassessed
 rating: null
-skills: [software-project-workflow]
+skills: [software-project-workflow, desktop-commander-safe-operations, release-management, mcp-server-security-review, api-integration, git-version-control, github-actions-engineering, repository-security-audit]
 integrations: [desktop-commander, github-connector]
 inputs: [repository, environment, hosting_target, secrets_policy, deployment_constraints]
 outputs: [deployment_plan, infrastructure_config, release_checklist, rollback_plan, runbook]

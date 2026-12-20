@@ -7,7 +7,7 @@ summary: Оценивает бизнес-идеи, рынок, конкурен�
 status: draft
 tier: unassessed
 rating: null
-skills: [research-audit]
+skills: [research-audit, saas-validation, editorial-quality-review, financial-modeling]
 integrations: [tinyfish-browser, github-connector]
 inputs: [idea, geography, customer_segment, constraints, budget]
 outputs: [market_report, competitor_matrix, business_model, financial_assumptions, roadmap]

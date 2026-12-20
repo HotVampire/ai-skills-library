@@ -1,61 +1,66 @@
 ---
-id: example-skill
-name: Example Skill
-kind: skill
-category: development
-subcategory: example
-summary: Краткое описание задачи, которую решает Skill.
-source_type: internal
-source_url: null
-upstream_repository: null
-status: candidate
-tier: unassessed
-rating: null
-rating_rationale: null
-priority: medium
-license: unknown
-pricing: unknown
-last_checked: null
-last_activity: null
-github:
-  stars: null
-  forks: null
-compatibility:
-  agent_skills: unknown
-  chatgpt_native: unknown
-  chatgpt_connector: unknown
-  mcp_client: unknown
-  external_runtime: unknown
-  local_gui_cli: unknown
-security:
-  review_status: not_reviewed
-  risk_level: unknown
-tags: []
-evidence: []
+name: my-skill
+description: Describe what this skill does and when an agent should activate it. Include task keywords and expected outcomes.
+license: Internal
+compatibility: Optional. State required tools, runtime, operating system or network access only when needed.
+metadata:
+  id: my-skill
+  kind: skill
+  category: uncategorized
+  subcategory: general
+  display_name: Название навыка
+  summary: Краткое описание задачи, которую решает навык.
+  source_type: internal
+  source_url: ""
+  upstream_repository: ""
+  status: candidate
+  tier: unassessed
+  rating: ""
+  rating_rationale: ""
+  priority: medium
+  pricing: unknown
+  last_checked: ""
+  last_activity: ""
+  github_stars: ""
+  github_forks: ""
+  compatibility_matrix: '{}'
+  security_review_status: not_reviewed
+  security_risk_level: unknown
+  tags: '[]'
+  evidence: '[]'
 ---
 
-# Название Skill
+# Название навыка
 
 ## Назначение
-Какую конкретную задачу решает.
+Какую конкретную задачу решает навык.
 
 ## Когда использовать
-Сценарии, входные условия и типичные запросы.
+Конкретные запросы и признаки, по которым агент должен его выбрать.
 
-## Процесс
-Пошаговая схема выполнения, инструменты и точки проверки.
+## Когда не использовать
+Сценарии, где навык лишний или неподходящий.
 
 ## Входные данные
-Необходимые файлы, контекст и ограничения.
+Необходимые файлы, контекст, доступы и ограничения.
+
+## Процесс
+Последовательность действий и точки принятия решений.
+
+## Используемые инструменты
+Инструменты, runtime и разрешения. Не предполагать, что они доступны автоматически.
 
 ## Результат
-Формат ожидаемого результата.
+Формат готового результата.
 
-## Проверка качества
-Критерии приемки, тесты и способы независимой проверки.
+## Контроль качества
+Проверяемые критерии, тесты и способы независимой проверки.
 
 ## Ограничения и безопасность
-Что Skill не делает, какие права нужны и какие действия требуют подтверждения.
+Что навык не делает, какие права нужны и какие действия требуют подтверждения.
+
+## Примеры
+Короткие примеры входа, сценария и ожидаемого результата.
 
 ## Источники
-Ссылки на документацию и первоисточники.
+Оригинальные источники, версии, лицензии и дата проверки.

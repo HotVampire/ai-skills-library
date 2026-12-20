@@ -7,7 +7,7 @@ summary: Проверяет угрозы, права доступа, секре�
 status: draft
 tier: unassessed
 rating: null
-skills: [research-audit, software-project-workflow]
+skills: [research-audit, software-project-workflow, mcp-server-security-review, agent-evaluation, release-management, repository-security-audit, github-repository-management, github-actions-engineering]
 integrations: [desktop-commander, github-connector]
 inputs: [architecture, source_code, permissions, dependencies, data_flow, threat_model]
 outputs: [risk_assessment, findings, mitigations, approval_gates]

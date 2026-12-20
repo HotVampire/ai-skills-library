@@ -2,7 +2,7 @@
   "schema_version": 1,
   "description": "Machine-readable catalogue generated from Markdown front matter.",
   "counts": {
-    "skill": 4,
+    "skill": 25,
     "agent": 12,
     "integration": 3
   },
@@ -17,7 +17,10 @@
       "tier": "unassessed",
       "rating": null,
       "skills": [
-        "research-audit"
+        "research-audit",
+        "saas-validation",
+        "editorial-quality-review",
+        "financial-modeling"
       ],
       "integrations": [
         "tinyfish-browser",
@@ -69,8 +72,10 @@
       "rating": null,
       "skills": [
         "task-intake",
+        "orchestration-pattern-selection",
         "research-audit",
-        "document-quality-check"
+        "agent-skill-authoring",
+        "agent-evaluation"
       ],
       "integrations": [
         "desktop-commander",
@@ -121,7 +126,8 @@
       "tier": "unassessed",
       "rating": null,
       "skills": [
-        "research-audit"
+        "research-audit",
+        "ui-ux-design-critique"
       ],
       "integrations": [
         "tinyfish-browser"
@@ -171,7 +177,14 @@
       "tier": "unassessed",
       "rating": null,
       "skills": [
-        "software-project-workflow"
+        "software-project-workflow",
+        "python-development",
+        "web-development",
+        "api-integration",
+        "desktop-commander-safe-operations",
+        "git-version-control",
+        "github-repository-management",
+        "repository-quality-audit"
       ],
       "integrations": [
         "desktop-commander",
@@ -220,7 +233,14 @@
       "tier": "unassessed",
       "rating": null,
       "skills": [
-        "software-project-workflow"
+        "software-project-workflow",
+        "desktop-commander-safe-operations",
+        "release-management",
+        "mcp-server-security-review",
+        "api-integration",
+        "git-version-control",
+        "github-actions-engineering",
+        "repository-security-audit"
       ],
       "integrations": [
         "desktop-commander",
@@ -275,7 +295,11 @@
       "rating": null,
       "skills": [
         "document-quality-check",
-        "research-audit"
+        "research-audit",
+        "rubric-driven-education",
+        "editorial-quality-review",
+        "qa-test-planning",
+        "technical-calculation-check"
       ],
       "integrations": [
         "desktop-commander"
@@ -325,7 +349,10 @@
       "rating": null,
       "skills": [
         "document-quality-check",
-        "research-audit"
+        "research-audit",
+        "editorial-quality-review",
+        "qa-test-planning",
+        "financial-modeling"
       ],
       "integrations": [
         "desktop-commander"
@@ -375,7 +402,10 @@
       "tier": "unassessed",
       "rating": null,
       "skills": [
-        "research-audit"
+        "research-audit",
+        "saas-validation",
+        "editorial-quality-review",
+        "ui-ux-design-critique"
       ],
       "integrations": [
         "tinyfish-browser"
@@ -426,7 +456,10 @@
       "tier": "unassessed",
       "rating": null,
       "skills": [
-        "document-quality-check"
+        "document-quality-check",
+        "editorial-quality-review",
+        "rubric-driven-education",
+        "qa-test-planning"
       ],
       "integrations": [
         "desktop-commander"
@@ -474,7 +507,13 @@
       "rating": null,
       "skills": [
         "document-quality-check",
-        "software-project-workflow"
+        "software-project-workflow",
+        "qa-test-planning",
+        "agent-evaluation",
+        "mcp-server-security-review",
+        "technical-calculation-check",
+        "repository-quality-audit",
+        "github-actions-engineering"
       ],
       "integrations": [
         "desktop-commander"
@@ -518,7 +557,10 @@
       "tier": "unassessed",
       "rating": null,
       "skills": [
-        "research-audit"
+        "research-audit",
+        "agent-skill-authoring",
+        "agent-evaluation",
+        "saas-validation"
       ],
       "integrations": [
         "tinyfish-browser",
@@ -567,7 +609,13 @@
       "rating": null,
       "skills": [
         "research-audit",
-        "software-project-workflow"
+        "software-project-workflow",
+        "mcp-server-security-review",
+        "agent-evaluation",
+        "release-management",
+        "repository-security-audit",
+        "github-repository-management",
+        "github-actions-engineering"
       ],
       "integrations": [
         "desktop-commander",
@@ -632,8 +680,8 @@
       "compatibility": {
         "chatgpt_native": "connector",
         "chatgpt_connector": "supported",
-        "mcp_client": "supported",
-        "external_runtime": "not_required"
+        "mcp_client": "not-applicable",
+        "external_runtime": "not-applicable"
       },
       "security": {
         "permissions": [
@@ -676,8 +724,8 @@
       "compatibility": {
         "chatgpt_native": "connector",
         "chatgpt_connector": "supported",
-        "mcp_client": "supported",
-        "external_runtime": "not_required"
+        "mcp_client": "partial",
+        "external_runtime": "unknown"
       },
       "security": {
         "permissions": [
@@ -722,8 +770,8 @@
       "compatibility": {
         "chatgpt_native": "connector",
         "chatgpt_connector": "supported",
-        "mcp_client": "supported",
-        "external_runtime": "not_required"
+        "mcp_client": "not-applicable",
+        "external_runtime": "not-applicable"
       },
       "security": {
         "permissions": [
@@ -744,11 +792,80 @@
       "path": "integrations/apps/tinyfish-browser/INTEGRATION.md"
     },
     {
+      "id": "saas-validation",
+      "kind": "skill",
+      "category": "business",
+      "subcategory": "product",
+      "display_name": "Проверка SaaS-идеи и продуктовой гипотезы",
+      "summary": "Проверяет SaaS-гипотезу до разработки: проблема, аудитория, конкуренты, спрос, MVP, монетизация, юнит-экономика и риски.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; практическая проверка на реальных задачах ещё не завершена.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "medium",
+      "tags": [
+        "saas",
+        "startup",
+        "product-discovery",
+        "market-research",
+        "unit-economics",
+        "mvp",
+        "validation"
+      ],
+      "evidence": [
+        {
+          "title": "Strategyzer Testing Business Ideas",
+          "url": "https://www.strategyzer.com/library/testing-business-ideas",
+          "checked_on": "2026-12-18",
+          "notes": "Structured hypothesis testing and experiments; methodology inspiration only."
+        },
+        {
+          "title": "Y Combinator Startup Library",
+          "url": "https://www.ycombinator.com/library",
+          "checked_on": "2026-12-18",
+          "notes": "Founder-oriented educational resources; not a guarantee of market success."
+        }
+      ],
+      "name": "Проверка SaaS-идеи и продуктовой гипотезы",
+      "skill_name": "saas-validation",
+      "description": "Validates a SaaS product hypothesis through customer problem discovery, competitor mapping, demand signals, pricing tests, MVP scope and unit economics. Use before committing significant development time or money.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; use only the tools and runtime actually available in the host.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "medium"
+      },
+      "path": "skills/business/saas-validation/SKILL.md"
+    },
+    {
       "id": "task-intake",
-      "name": "Приём и декомпозиция задач",
       "kind": "skill",
       "category": "core",
       "subcategory": "coordination",
+      "display_name": "Приём и декомпозиция задач",
       "summary": "Преобразует запрос в краткий исполнимый план с критериями приёмки, уровнем риска и ограничениями.",
       "source_type": "internal",
       "source_url": null,
@@ -758,26 +875,14 @@
       "rating": null,
       "rating_rationale": "Внутренняя методика; практическая оценка ещё не проводилась.",
       "priority": "high",
-      "license": "internal",
       "pricing": "free",
       "last_checked": "2026-12-18",
       "last_activity": null,
-      "github": {
-        "stars": null,
-        "forks": null
-      },
-      "compatibility": {
-        "agent_skills": "unknown",
-        "chatgpt_native": "partial",
-        "chatgpt_connector": "not_applicable",
-        "mcp_client": "not_applicable",
-        "external_runtime": "not_required",
-        "local_gui_cli": "optional"
-      },
-      "security": {
-        "review_status": "reviewed",
-        "risk_level": "low"
-      },
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"not-applicable\",\"mcp_client\":\"not-applicable\",\"external_runtime\":\"not-required\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "reviewed",
+      "security_risk_level": "low",
       "tags": [
         "planning",
         "routing",
@@ -786,20 +891,313 @@
       ],
       "evidence": [
         {
-          "title": "Исходный проектный бриф пользователя",
+          "title": "Project brief and repository design decisions",
           "url": null,
           "checked_on": "2026-12-18",
-          "notes": "Методика построена на требованиях к главному координатору и оркестрации."
+          "notes": "Internal method derived from the user brief; not yet field-evaluated."
         }
       ],
+      "name": "Приём и декомпозиция задач",
+      "skill_name": "task-intake",
+      "description": "Converts a user request into a proportionate execution brief with deliverable, inputs, constraints, risk level, tool availability and acceptance criteria. Use at the start of multi-step work or when ownership and verification need to be explicit.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; execution depends on the host's available tools and permissions.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "not-applicable",
+        "mcp_client": "not-applicable",
+        "external_runtime": "not-required",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "low"
+      },
       "path": "skills/core/task-intake/SKILL.md"
     },
     {
+      "id": "agent-skill-authoring",
+      "kind": "skill",
+      "category": "core",
+      "subcategory": "skill-engineering",
+      "display_name": "Создание и валидация Agent Skills",
+      "summary": "Создаёт совместимые Agent Skills с обязательными name/description, progressive disclosure, проверкой структуры, источников и безопасности.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; требуется проверка на реальных задачах.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"not-required\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "reviewed",
+      "security_risk_level": "low",
+      "tags": [
+        "agent-skills",
+        "skill-authoring",
+        "yaml",
+        "progressive-disclosure",
+        "validation"
+      ],
+      "evidence": [
+        {
+          "title": "Agent Skills format and specification",
+          "url": "https://agentskills.io/specification",
+          "checked_on": "2026-12-18",
+          "notes": "Required name and description, folder/name match, optional license/compatibility/metadata/allowed-tools, progressive disclosure and validation."
+        },
+        {
+          "title": "Microsoft Agent Skills documentation",
+          "url": "https://github.com/microsoft/skills/blob/main/.github/docs/skills.md",
+          "checked_on": "2026-12-18",
+          "notes": "Explains discovery, activation and the SKILL.md directory format."
+        }
+      ],
+      "name": "Создание и валидация Agent Skills",
+      "skill_name": "agent-skill-authoring",
+      "description": "Authors interoperable Agent Skills packages with valid SKILL.md YAML metadata, progressive disclosure, task-specific instructions, resources and validation. Use when creating, adapting or reviewing a reusable skill for a compatible agent.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; host must provide the relevant tools and permissions.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "not-required",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "low"
+      },
+      "path": "skills/core/agent-skill-authoring/SKILL.md"
+    },
+    {
+      "id": "ui-ux-design-critique",
+      "kind": "skill",
+      "category": "design",
+      "subcategory": "ui-ux",
+      "display_name": "Проектирование и критика UI/UX",
+      "summary": "Ведёт дизайн от исследования и пользовательского сценария до интерфейсной концепции, критики, доступности и handoff разработчику.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; практическая проверка на реальных задачах ещё не завершена.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "medium",
+      "tags": [
+        "ui",
+        "ux",
+        "design-research",
+        "wireframes",
+        "design-systems",
+        "accessibility",
+        "visual-critique"
+      ],
+      "evidence": [
+        {
+          "title": "Designer Skills Collection",
+          "url": "https://github.com/Owl-Listener/designer-skills",
+          "checked_on": "2026-12-18",
+          "notes": "MIT-licensed design skills catalogue; used as discovery evidence only, no source text copied."
+        },
+        {
+          "title": "W3C WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "checked_on": "2026-12-18",
+          "notes": "Accessibility success criteria and conformance guidance."
+        },
+        {
+          "title": "Material Design 3",
+          "url": "https://m3.material.io/",
+          "checked_on": "2026-12-18",
+          "notes": "One reference design system, not a mandatory visual style."
+        }
+      ],
+      "name": "Проектирование и критика UI/UX",
+      "skill_name": "ui-ux-design-critique",
+      "description": "Researches user needs, structures interfaces, critiques visual hierarchy and interaction flows, and produces implementation-ready UI/UX specifications. Use for websites, dashboards, SaaS products and design systems.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; use only the tools and runtime actually available in the host.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "medium"
+      },
+      "path": "skills/design/ui-ux-design-critique/SKILL.md"
+    },
+    {
+      "id": "git-version-control",
+      "kind": "skill",
+      "category": "development",
+      "subcategory": "git-github",
+      "display_name": "Git и управление версиями",
+      "summary": "Безопасное выполнение базовых и продвинутых Git-операций, работа с историей и восстановление.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": null,
+      "priority": "high",
+      "pricing": "local-free",
+      "last_checked": null,
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"optional\",\"mcp_client\":\"not-applicable\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"recommended\"}",
+      "security_review_status": "not_reviewed",
+      "security_risk_level": "medium",
+      "tags": [
+        "git",
+        "version-control",
+        "branching",
+        "recovery",
+        "history"
+      ],
+      "evidence": [],
+      "name": "Git и управление версиями",
+      "skill_name": "git-version-control",
+      "description": "Manages Git repositories safely across working trees, staging, branches, remotes and history. Use for repository inspection, commits, merges, rebases, conflict resolution, tags, bisect, worktrees and recovery from mistakes.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills package. Requires a host that provides Git CLI or an equivalent Git client; command availability and OS-specific syntax must be checked before use.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "optional",
+        "mcp_client": "not-applicable",
+        "external_runtime": "optional",
+        "local_gui_cli": "recommended"
+      },
+      "security": {
+        "review_status": "not_reviewed",
+        "risk_level": "medium"
+      },
+      "path": "skills/development/git-github/git-version-control/SKILL.md"
+    },
+    {
+      "id": "api-integration",
+      "kind": "skill",
+      "category": "development",
+      "subcategory": "integrations",
+      "display_name": "Проектирование и подключение API",
+      "summary": "Интегрирует API и webhooks через контракт, безопасную авторизацию, идемпотентность, retry policy, лимиты и диагностику.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; практическая проверка на реальных задачах ещё не завершена.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "medium",
+      "tags": [
+        "api",
+        "rest",
+        "graphql",
+        "webhooks",
+        "oauth",
+        "openapi",
+        "rate-limits",
+        "idempotency"
+      ],
+      "evidence": [
+        {
+          "title": "OpenAPI Specification",
+          "url": "https://spec.openapis.org/oas/latest.html",
+          "checked_on": "2026-12-18",
+          "notes": "Machine-readable description of HTTP APIs."
+        },
+        {
+          "title": "OWASP API Security Top 10",
+          "url": "https://owasp.org/API-Security/",
+          "checked_on": "2026-12-18",
+          "notes": "API-specific security risk categories."
+        },
+        {
+          "title": "RFC 9110 HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "checked_on": "2026-12-18",
+          "notes": "HTTP method semantics, status codes and caching behaviour."
+        }
+      ],
+      "name": "Проектирование и подключение API",
+      "skill_name": "api-integration",
+      "description": "Designs, integrates and debugs HTTP APIs, webhooks and third-party services with safe authentication, validation, retries and observability. Use for REST/GraphQL integrations and service-to-service workflows.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; use only the tools and runtime actually available in the host.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "medium"
+      },
+      "path": "skills/development/api-integration/SKILL.md"
+    },
+    {
       "id": "software-project-workflow",
-      "name": "Работа с существующим программным репозиторием",
       "kind": "skill",
       "category": "development",
       "subcategory": "software-engineering",
+      "display_name": "Работа с существующим программным репозиторием",
       "summary": "Безопасно исследует, изменяет, тестирует, документирует и фиксирует программный проект без ненужных переписываний.",
       "source_type": "internal",
       "source_url": null,
@@ -809,26 +1207,14 @@
       "rating": null,
       "rating_rationale": "Внутренняя методика; требуется проверка на нескольких реальных репозиториях.",
       "priority": "high",
-      "license": "internal",
       "pricing": "free",
       "last_checked": "2026-12-18",
       "last_activity": null,
-      "github": {
-        "stars": null,
-        "forks": null
-      },
-      "compatibility": {
-        "agent_skills": "unknown",
-        "chatgpt_native": "partial",
-        "chatgpt_connector": "partial",
-        "mcp_client": "optional",
-        "external_runtime": "recommended",
-        "local_gui_cli": "recommended"
-      },
-      "security": {
-        "review_status": "reviewed",
-        "risk_level": "medium"
-      },
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"partial\",\"mcp_client\":\"optional\",\"external_runtime\":\"recommended\",\"local_gui_cli\":\"recommended\"}",
+      "security_review_status": "reviewed",
+      "security_risk_level": "medium",
       "tags": [
         "git",
         "github",
@@ -840,20 +1226,583 @@
       ],
       "evidence": [
         {
-          "title": "Исходные требования пользователя и повторяющиеся задачи разработки",
+          "title": "Project brief and recurring software development requirements",
           "url": null,
           "checked_on": "2026-12-18",
-          "notes": "Методика учитывает сохранение структуры, точное следование ТЗ и реальный запуск тестов."
+          "notes": "Emphasizes repository inspection, minimal diffs, traceable tests and preserving user changes."
         }
       ],
+      "name": "Работа с существующим программным репозиторием",
+      "skill_name": "software-project-workflow",
+      "description": "Safely inspects, edits, tests and documents an existing software repository while preserving its architecture and user changes. Use for Python, web applications, APIs, bots, GitHub projects and deployment preparation.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; requires a host with filesystem and terminal tools for repository operations.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "partial",
+        "mcp_client": "optional",
+        "external_runtime": "recommended",
+        "local_gui_cli": "recommended"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "medium"
+      },
       "path": "skills/development/software-project-workflow/SKILL.md"
     },
     {
+      "id": "web-development",
+      "kind": "skill",
+      "category": "development",
+      "subcategory": "web",
+      "display_name": "Разработка веб-приложений",
+      "summary": "Проектирует и реализует веб-приложения с учётом семантики, адаптивности, архитектуры, доступности, производительности и безопасности.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; практическая проверка на реальных задачах ещё не завершена.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "medium",
+      "tags": [
+        "html",
+        "css",
+        "javascript",
+        "typescript",
+        "react",
+        "nextjs",
+        "frontend",
+        "backend",
+        "accessibility"
+      ],
+      "evidence": [
+        {
+          "title": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web",
+          "checked_on": "2026-12-18",
+          "notes": "Core web standards and reference for HTML, CSS and JavaScript."
+        },
+        {
+          "title": "web.dev Learn",
+          "url": "https://web.dev/learn/",
+          "checked_on": "2026-12-18",
+          "notes": "Guidance on accessibility, performance and modern web development."
+        },
+        {
+          "title": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/",
+          "checked_on": "2026-12-18",
+          "notes": "Security risk awareness; not a complete application security checklist."
+        }
+      ],
+      "name": "Разработка веб-приложений",
+      "skill_name": "web-development",
+      "description": "Plans, builds and reviews responsive web applications across frontend, backend, APIs and databases. Use for HTML, CSS, JavaScript/TypeScript, React, Next.js, Node.js and full-stack development tasks.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; use only the tools and runtime actually available in the host.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "medium"
+      },
+      "path": "skills/development/web-development/SKILL.md"
+    },
+    {
+      "id": "python-development",
+      "kind": "skill",
+      "category": "development",
+      "subcategory": "python",
+      "display_name": "Разработка и сопровождение Python-проектов",
+      "summary": "Практический цикл Python-разработки: архитектура, типизация, ошибки, тесты, зависимости, API и безопасная работа с данными.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; практическая проверка на реальных задачах ещё не завершена.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "medium",
+      "tags": [
+        "python",
+        "pytest",
+        "typing",
+        "asyncio",
+        "fastapi",
+        "debugging",
+        "packaging"
+      ],
+      "evidence": [
+        {
+          "title": "Python documentation",
+          "url": "https://docs.python.org/3/",
+          "checked_on": "2026-12-18",
+          "notes": "Primary language and standard-library reference."
+        },
+        {
+          "title": "pytest documentation",
+          "url": "https://docs.pytest.org/en/stable/",
+          "checked_on": "2026-12-18",
+          "notes": "Test discovery, fixtures, parametrization and assertions."
+        },
+        {
+          "title": "FastAPI documentation",
+          "url": "https://fastapi.tiangolo.com/",
+          "checked_on": "2026-12-18",
+          "notes": "One framework reference for typed API development; not a mandatory stack."
+        }
+      ],
+      "name": "Разработка и сопровождение Python-проектов",
+      "skill_name": "python-development",
+      "description": "Designs, implements, debugs and tests maintainable Python code, including scripts, packages, APIs, asynchronous tasks and data workflows. Use when a task involves an existing or new Python codebase.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; use only the tools and runtime actually available in the host.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "medium"
+      },
+      "path": "skills/development/python-development/SKILL.md"
+    },
+    {
+      "id": "github-repository-management",
+      "kind": "skill",
+      "category": "development",
+      "subcategory": "git-github",
+      "display_name": "Управление GitHub-репозиториями",
+      "summary": "Организация совместной разработки, Issues, PR, разрешений и автоматизации через GitHub.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": null,
+      "priority": "high",
+      "pricing": "local-free",
+      "last_checked": null,
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"optional\",\"mcp_client\":\"not-applicable\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "not_reviewed",
+      "security_risk_level": "high",
+      "tags": [
+        "github",
+        "repository-management",
+        "pull-requests",
+        "issues",
+        "api"
+      ],
+      "evidence": [],
+      "name": "Управление GitHub-репозиториями",
+      "skill_name": "github-repository-management",
+      "description": "Manages GitHub repositories and collaboration workflows: Issues, Pull Requests, reviews, branches, labels, milestones, releases, permissions, API and GitHub CLI. Use to plan or maintain work on GitHub without bypassing repository governance.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills package. Requires a supported GitHub interface (web UI, GitHub CLI, REST/GraphQL API or an explicitly connected app); available permissions differ by host and account.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "optional",
+        "mcp_client": "not-applicable",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "not_reviewed",
+        "risk_level": "high"
+      },
+      "path": "skills/development/git-github/github-repository-management/SKILL.md"
+    },
+    {
+      "id": "desktop-commander-safe-operations",
+      "kind": "skill",
+      "category": "devops",
+      "subcategory": "local-automation",
+      "display_name": "Безопасная работа через Desktop Commander",
+      "summary": "Организует безопасную локальную работу агента через Desktop Commander: осмотр, разрешённые пути, аккуратные операции, тесты и проверка Git.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; требуется проверка на реальных задачах.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"not-required\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "high",
+      "tags": [
+        "desktop-commander",
+        "windows",
+        "powershell",
+        "filesystem",
+        "terminal",
+        "local-automation",
+        "git"
+      ],
+      "evidence": [
+        {
+          "title": "Desktop Commander Remote help",
+          "url": "https://desktopcommander.app/help/",
+          "checked_on": "2026-12-18",
+          "notes": "Official product guidance; specific command availability depends on connected client and approved paths."
+        },
+        {
+          "title": "Desktop Commander device connection",
+          "url": "https://desktopcommander.app/help/devices/connect-computer",
+          "checked_on": "2026-12-18",
+          "notes": "Connection and online state are prerequisites for remote local operations."
+        }
+      ],
+      "name": "Безопасная работа через Desktop Commander",
+      "skill_name": "desktop-commander-safe-operations",
+      "description": "Uses Desktop Commander for scoped local filesystem and terminal operations with path verification, backups, safe command execution and process monitoring. Use when an agent must work on a user's authorized Windows or Linux computer.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; host must provide the relevant tools and permissions.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "not-required",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "high"
+      },
+      "path": "skills/devops/desktop-commander-safe-operations/SKILL.md"
+    },
+    {
+      "id": "github-actions-engineering",
+      "kind": "skill",
+      "category": "devops",
+      "subcategory": "github-actions",
+      "display_name": "Инженерия GitHub Actions",
+      "summary": "Безопасное проектирование, аудит и сопровождение CI/CD workflow GitHub Actions.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": null,
+      "priority": "high",
+      "pricing": "local-free",
+      "last_checked": null,
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"optional\",\"mcp_client\":\"not-applicable\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "not_reviewed",
+      "security_risk_level": "high",
+      "tags": [
+        "github-actions",
+        "ci",
+        "cd",
+        "workflow-security",
+        "automation"
+      ],
+      "evidence": [],
+      "name": "Инженерия GitHub Actions",
+      "skill_name": "github-actions-engineering",
+      "description": "Designs, reviews and troubleshoots GitHub Actions workflows, including triggers, permissions, runners, reusable workflows, caches, artifacts, environments and secure release automation. Use when automating repository checks or CI/CD on GitHub.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills package. Requires GitHub Actions; local validation tools such as actionlint or zizmor are optional and must be detected before use.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "optional",
+        "mcp_client": "not-applicable",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "not_reviewed",
+        "risk_level": "high"
+      },
+      "path": "skills/devops/github-actions-engineering/SKILL.md"
+    },
+    {
+      "id": "release-management",
+      "kind": "skill",
+      "category": "devops",
+      "subcategory": "deployment",
+      "display_name": "Подготовка релиза и безопасный деплой",
+      "summary": "Управляет подготовкой релиза и деплоя с checklist, health checks, backup, rollback, CI и минимизацией риска production изменений.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; практическая проверка на реальных задачах ещё не завершена.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "medium",
+      "tags": [
+        "devops",
+        "release",
+        "deployment",
+        "ci-cd",
+        "rollback",
+        "backup",
+        "monitoring"
+      ],
+      "evidence": [
+        {
+          "title": "GitHub Actions documentation",
+          "url": "https://docs.github.com/en/actions",
+          "checked_on": "2026-12-18",
+          "notes": "Build, test and deployment automation."
+        },
+        {
+          "title": "Docker Compose documentation",
+          "url": "https://docs.docker.com/compose/",
+          "checked_on": "2026-12-18",
+          "notes": "Reproducible multi-container development and deployment patterns."
+        },
+        {
+          "title": "OWASP DevSecOps Guideline",
+          "url": "https://owasp.org/www-project-devsecops-guideline/",
+          "checked_on": "2026-12-18",
+          "notes": "Security integration across the software delivery lifecycle."
+        }
+      ],
+      "name": "Подготовка релиза и безопасный деплой",
+      "skill_name": "release-management",
+      "description": "Prepares and verifies software releases with CI checks, versioning, backups, migrations, deployment steps, health checks and rollback plans. Use before publishing an application or changing a live environment.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; use only the tools and runtime actually available in the host.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "medium"
+      },
+      "path": "skills/devops/release-management/SKILL.md"
+    },
+    {
+      "id": "rubric-driven-education",
+      "kind": "skill",
+      "category": "education",
+      "subcategory": "assessment",
+      "display_name": "Работа по методичке и учебному заданию",
+      "summary": "Обеспечивает выполнение учебной работы по методичке, варианту и образцу с независимой проверкой расчётов и запретом на выдуманные данные.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; требуется проверка на реальных задачах.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"not-required\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "reviewed",
+      "security_risk_level": "low",
+      "tags": [
+        "education",
+        "rubric",
+        "methodology",
+        "university",
+        "lab-report",
+        "calculation-check"
+      ],
+      "evidence": [
+        {
+          "title": "Internal project brief and recurring educational workflows",
+          "url": null,
+          "checked_on": "2026-12-18",
+          "notes": "Derived from available user projects and requirements; not a claim about a universal educational standard."
+        }
+      ],
+      "name": "Работа по методичке и учебному заданию",
+      "skill_name": "rubric-driven-education",
+      "description": "Completes and reviews educational assignments against the exact methodology, variant, instructor examples and source data. Use for university labs, reports, practice diaries and technical calculations.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; host must provide the relevant tools and permissions.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "not-required",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "low"
+      },
+      "path": "skills/education/rubric-driven-education/SKILL.md"
+    },
+    {
+      "id": "technical-calculation-check",
+      "kind": "skill",
+      "category": "math-physics",
+      "subcategory": "engineering",
+      "display_name": "Технические расчёты и независимая проверка",
+      "summary": "Решает и независимо проверяет математические и технические расчёты с размерностями, исходными данными, допущениями и контролем округления.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; практическая оценка ещё не проводилась.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "reviewed",
+      "security_risk_level": "medium",
+      "tags": [
+        "mathematics",
+        "physics",
+        "electrical-engineering",
+        "sympy",
+        "numpy",
+        "scipy",
+        "dimensional-analysis",
+        "lab-work"
+      ],
+      "evidence": [
+        {
+          "title": "SymPy documentation",
+          "url": "https://docs.sympy.org/latest/index.html",
+          "checked_on": "2026-12-18",
+          "notes": "Symbolic algebra, equation solving, units and exact expressions."
+        },
+        {
+          "title": "NumPy documentation",
+          "url": "https://numpy.org/doc/stable/",
+          "checked_on": "2026-12-18",
+          "notes": "Array-based numerical computation and linear algebra."
+        },
+        {
+          "title": "SciPy documentation",
+          "url": "https://docs.scipy.org/doc/scipy/",
+          "checked_on": "2026-12-18",
+          "notes": "Numerical algorithms, optimization, integration and signal processing."
+        }
+      ],
+      "name": "Технические расчёты и независимая проверка",
+      "skill_name": "technical-calculation-check",
+      "description": "Solves and verifies mathematical, physics and engineering calculations with explicit units, assumptions, formulas and independent checks. Use for electrical engineering, mechanics, lab work, numerical methods and technical reports.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; host must provide tools/runtime required by the task.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "medium"
+      },
+      "path": "skills/math-physics/technical-calculation-check/SKILL.md"
+    },
+    {
       "id": "document-quality-check",
-      "name": "Проверка документов по источнику и требованиям",
       "kind": "skill",
       "category": "office",
       "subcategory": "quality",
+      "display_name": "Проверка документов по источнику и требованиям",
       "summary": "Проверяет DOCX, XLSX и PPTX по исходной методичке, примерам и критериям пользователя без самовольного расширения требований.",
       "source_type": "internal",
       "source_url": null,
@@ -863,26 +1812,14 @@
       "rating": null,
       "rating_rationale": "Внутренняя методика; требуется проверка на реальных документах.",
       "priority": "high",
-      "license": "internal",
       "pricing": "free",
       "last_checked": "2026-12-18",
       "last_activity": null,
-      "github": {
-        "stars": null,
-        "forks": null
-      },
-      "compatibility": {
-        "agent_skills": "unknown",
-        "chatgpt_native": "partial",
-        "chatgpt_connector": "partial",
-        "mcp_client": "optional",
-        "external_runtime": "optional",
-        "local_gui_cli": "recommended"
-      },
-      "security": {
-        "review_status": "reviewed",
-        "risk_level": "low"
-      },
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"partial\",\"mcp_client\":\"optional\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"recommended\"}",
+      "security_review_status": "reviewed",
+      "security_risk_level": "low",
       "tags": [
         "word",
         "excel",
@@ -895,20 +1832,519 @@
       ],
       "evidence": [
         {
-          "title": "Исходный проектный бриф пользователя и повторяющиеся требования к документам",
+          "title": "Project brief and recurring document requirements",
           "url": null,
           "checked_on": "2026-12-18",
-          "notes": "Требования включают приоритет методички, сохранение исходных данных, проверку расчётов и визуальную приёмку."
+          "notes": "Prioritizes methodology, source data, formula checking and visual acceptance."
         }
       ],
+      "name": "Проверка документов по источнику и требованиям",
+      "skill_name": "document-quality-check",
+      "description": "Reviews and edits DOCX, XLSX and PPTX against the supplied methodology, examples and acceptance criteria. Use for university reports, practice diaries, spreadsheets, financial models and presentations where formatting and correctness both matter.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; Office file operations require suitable document libraries or an installed Office application where visual verification is needed.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "partial",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "recommended"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "low"
+      },
       "path": "skills/office/document-quality-check/SKILL.md"
     },
     {
+      "id": "orchestration-pattern-selection",
+      "kind": "skill",
+      "category": "orchestration",
+      "subcategory": "architecture",
+      "display_name": "Выбор архитектуры оркестрации агентов",
+      "summary": "Выбирает минимально достаточную модель оркестрации — от одного исполнителя до stateful graph и supervisor-worker.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; требуется проверка на реальных задачах.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"not-required\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "medium",
+      "tags": [
+        "orchestration",
+        "agent-routing",
+        "workflow",
+        "human-in-the-loop",
+        "state-management"
+      ],
+      "evidence": [
+        {
+          "title": "OpenAI Agents SDK",
+          "url": "https://openai.github.io/openai-agents-python/",
+          "checked_on": "2026-12-18",
+          "notes": "Agents, tools, handoffs, guardrails, sessions, MCP tool calling and tracing."
+        },
+        {
+          "title": "LangGraph overview",
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "checked_on": "2026-12-18",
+          "notes": "Low-level stateful graph runtime with persistence, durable execution and human-in-the-loop."
+        },
+        {
+          "title": "Microsoft Agent Framework overview",
+          "url": "https://learn.microsoft.com/en-us/agent-framework/overview/",
+          "checked_on": "2026-12-18",
+          "notes": "Successor to AutoGen and Semantic Kernel with agents, workflows and state management."
+        }
+      ],
+      "name": "Выбор архитектуры оркестрации агентов",
+      "skill_name": "orchestration-pattern-selection",
+      "description": "Selects the smallest suitable orchestration pattern for a task: direct execution, sequential workflow, parallel workers, supervisor routing, graph runtime or human approval. Use when designing multi-step or multi-agent systems.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; host must provide the relevant tools and permissions.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "not-required",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "medium"
+      },
+      "path": "skills/orchestration/orchestration-pattern-selection/SKILL.md"
+    },
+    {
+      "id": "financial-modeling",
+      "kind": "skill",
+      "category": "personal-finance",
+      "subcategory": "planning",
+      "display_name": "Финансовое моделирование и денежные потоки",
+      "summary": "Строит прозрачные финансовые модели, бюджеты, cash flow, долговые графики, unit economics и сценарии, отделяя факты от допущений.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; практическая оценка ещё не проводилась.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "reviewed",
+      "security_risk_level": "medium",
+      "tags": [
+        "finance",
+        "cashflow",
+        "budgeting",
+        "debt",
+        "unit-economics",
+        "excel",
+        "sensitivity-analysis"
+      ],
+      "evidence": [
+        {
+          "title": "Microsoft Excel documentation",
+          "url": "https://support.microsoft.com/excel",
+          "checked_on": "2026-12-18",
+          "notes": "Spreadsheet functions and model calculation environment."
+        },
+        {
+          "title": "OpenPyXL documentation",
+          "url": "https://openpyxl.readthedocs.io/",
+          "checked_on": "2026-12-18",
+          "notes": "Python interface for workbook generation and inspection."
+        },
+        {
+          "title": "Internal project brief",
+          "url": null,
+          "checked_on": "2026-12-18",
+          "notes": "Requires realistic budgets, explicit assumptions, debt planning and scenario analysis."
+        }
+      ],
+      "name": "Финансовое моделирование и денежные потоки",
+      "skill_name": "financial-modeling",
+      "description": "Builds transparent personal or business financial models from supplied income, expenses, debts and assumptions. Use for budgets, cash flow, debt schedules, SaaS unit economics and scenario comparisons.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; host must provide tools/runtime required by the task.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "medium"
+      },
+      "path": "skills/personal-finance/financial-modeling/SKILL.md"
+    },
+    {
+      "id": "mcp-server-security-review",
+      "kind": "skill",
+      "category": "quality",
+      "subcategory": "security",
+      "display_name": "Аудит безопасности MCP-серверов",
+      "summary": "Проверяет MCP-сервер до подключения: код, издателя, transport, инструменты, разрешения, секреты, сетевые обращения и supply chain.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; требуется проверка на реальных задачах.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"not-required\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "high",
+      "tags": [
+        "mcp",
+        "security",
+        "permissions",
+        "prompt-injection",
+        "supply-chain",
+        "least-privilege"
+      ],
+      "evidence": [
+        {
+          "title": "MCP reference servers repository",
+          "url": "https://github.com/modelcontextprotocol/servers",
+          "checked_on": "2026-12-18",
+          "notes": "Repository warns that reference servers are educational and not production-ready; some old servers are archived."
+        },
+        {
+          "title": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/",
+          "checked_on": "2026-12-18",
+          "notes": "Official directory for published MCP servers; registry presence is discovery evidence, not a security certification."
+        },
+        {
+          "title": "Microsoft Playwright MCP",
+          "url": "https://github.com/microsoft/playwright-mcp",
+          "checked_on": "2026-12-18",
+          "notes": "Example of an actively maintained specialized MCP server; still requires client and permission review."
+        }
+      ],
+      "name": "Аудит безопасности MCP-серверов",
+      "skill_name": "mcp-server-security-review",
+      "description": "Assesses an MCP server before connection by inspecting its publisher, code, package, transport, tools, prompts, resources, permissions, secrets, network access and supply-chain risks. Use before installing or authorizing any new MCP server.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; host must provide the relevant tools and permissions.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "not-required",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "high"
+      },
+      "path": "skills/quality/mcp-server-security-review/SKILL.md"
+    },
+    {
+      "id": "repository-security-audit",
+      "kind": "skill",
+      "category": "quality",
+      "subcategory": "repository-security",
+      "display_name": "Аудит безопасности репозитория и цепочки поставок",
+      "summary": "Проверка секретов, зависимостей, workflow, разрешений и supply-chain угроз.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": null,
+      "priority": "high",
+      "pricing": "local-free",
+      "last_checked": null,
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"optional\",\"mcp_client\":\"not-applicable\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "not_reviewed",
+      "security_risk_level": "high",
+      "tags": [
+        "repository-security",
+        "secrets",
+        "supply-chain",
+        "sbom",
+        "dependency-security"
+      ],
+      "evidence": [],
+      "name": "Аудит безопасности репозитория и цепочки поставок",
+      "skill_name": "repository-security-audit",
+      "description": "Reviews repository security and software supply-chain risks: secrets, dependencies, GitHub permissions, workflow trust boundaries, signing, provenance, SBOM and vulnerability scanners. Use before sharing source code, enabling automation or releasing software.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills package. Requires read access to source and configuration; optional security scanners must be detected and their coverage/limitations documented.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "optional",
+        "mcp_client": "not-applicable",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "not_reviewed",
+        "risk_level": "high"
+      },
+      "path": "skills/quality/repository-security-audit/SKILL.md"
+    },
+    {
+      "id": "repository-quality-audit",
+      "kind": "skill",
+      "category": "quality",
+      "subcategory": "repository-engineering",
+      "display_name": "Комплексный аудит программного репозитория",
+      "summary": "Системная проверка архитектуры, кода, тестов, зависимостей, документации и качества репозитория.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": null,
+      "priority": "high",
+      "pricing": "local-free",
+      "last_checked": null,
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"optional\",\"mcp_client\":\"not-applicable\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "not_reviewed",
+      "security_risk_level": "medium",
+      "tags": [
+        "repository-audit",
+        "code-quality",
+        "testing",
+        "documentation",
+        "architecture"
+      ],
+      "evidence": [],
+      "name": "Комплексный аудит программного репозитория",
+      "skill_name": "repository-quality-audit",
+      "description": "Audits a software repository as a maintainable product: structure, architecture, source code, tests, dependencies, documentation, CI, generated files and developer workflow. Use before major changes, releases or repository handover.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills package. Requires filesystem and Git read access; optional linters and scanners must be detected before use and must not be assumed installed.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "optional",
+        "mcp_client": "not-applicable",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "not_reviewed",
+        "risk_level": "medium"
+      },
+      "path": "skills/quality/repository-quality-audit/SKILL.md"
+    },
+    {
+      "id": "agent-evaluation",
+      "kind": "skill",
+      "category": "quality",
+      "subcategory": "testing",
+      "display_name": "Оценка и тестирование ИИ-агентов",
+      "summary": "Создаёт повторяемые тесты для Skills и агентов: датасет сценариев, acceptance criteria, trace review, safety cases и human review.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; требуется проверка на реальных задачах.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"not-required\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "medium",
+      "tags": [
+        "agent-evaluation",
+        "testing",
+        "evals",
+        "observability",
+        "quality-gates",
+        "regression"
+      ],
+      "evidence": [
+        {
+          "title": "OpenAI Agents SDK tracing",
+          "url": "https://openai.github.io/openai-agents-python/tracing/",
+          "checked_on": "2026-12-18",
+          "notes": "Tracing records model generations, tool calls, handoffs, guardrails and workflow events."
+        },
+        {
+          "title": "Pydantic AI",
+          "url": "https://ai.pydantic.dev/",
+          "checked_on": "2026-12-18",
+          "notes": "Pydantic AI ecosystem includes typed agents and evaluation tooling."
+        },
+        {
+          "title": "LangGraph overview",
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "checked_on": "2026-12-18",
+          "notes": "Stateful execution and replay/persistence are useful for reproducible workflow evaluation."
+        }
+      ],
+      "name": "Оценка и тестирование ИИ-агентов",
+      "skill_name": "agent-evaluation",
+      "description": "Designs repeatable evaluations for AI agents, Skills and multi-step workflows using task datasets, expected outcomes, tool traces, safety checks and human review. Use before promoting a Skill or agent profile from draft to verified.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; host must provide the relevant tools and permissions.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "not-required",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "medium"
+      },
+      "path": "skills/quality/agent-evaluation/SKILL.md"
+    },
+    {
+      "id": "qa-test-planning",
+      "kind": "skill",
+      "category": "quality",
+      "subcategory": "testing",
+      "display_name": "Планирование тестирования и тест-дизайн",
+      "summary": "Преобразует требования и риски в тестовые сценарии: positive, negative, boundary, regression, API, UI и acceptance checks.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; практическая проверка на реальных задачах ещё не завершена.",
+      "priority": "high",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "partial",
+      "security_risk_level": "medium",
+      "tags": [
+        "qa",
+        "test-design",
+        "acceptance-criteria",
+        "regression",
+        "api-testing",
+        "e2e"
+      ],
+      "evidence": [
+        {
+          "title": "ISTQB Foundation Level syllabus",
+          "url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+          "checked_on": "2026-12-18",
+          "notes": "Common testing terminology and risk-based testing concepts."
+        },
+        {
+          "title": "Playwright documentation",
+          "url": "https://playwright.dev/docs/intro",
+          "checked_on": "2026-12-18",
+          "notes": "Browser automation, assertions, fixtures and test isolation."
+        },
+        {
+          "title": "pytest documentation",
+          "url": "https://docs.pytest.org/en/stable/",
+          "checked_on": "2026-12-18",
+          "notes": "Python test runner and fixture system."
+        }
+      ],
+      "name": "Планирование тестирования и тест-дизайн",
+      "skill_name": "qa-test-planning",
+      "description": "Creates risk-based test plans, acceptance criteria, test cases and regression coverage for software, APIs, user interfaces and agent workflows. Use before implementation sign-off or when a defect needs reproducible testing.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; use only the tools and runtime actually available in the host.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "partial",
+        "risk_level": "medium"
+      },
+      "path": "skills/quality/qa-test-planning/SKILL.md"
+    },
+    {
       "id": "research-audit",
-      "name": "Аудит внешних решений и источников",
       "kind": "skill",
       "category": "research",
       "subcategory": "technology",
+      "display_name": "Аудит внешних решений и источников",
       "summary": "Проверяет Skills, GitHub-проекты, MCP, библиотеки, фреймворки и публикации по первоисточникам и единым критериям.",
       "source_type": "internal",
       "source_url": null,
@@ -918,26 +2354,14 @@
       "rating": null,
       "rating_rationale": "Внутренняя методика по исходному брифу; нуждается в полевых проверках.",
       "priority": "high",
-      "license": "internal",
       "pricing": "free",
       "last_checked": "2026-12-18",
       "last_activity": null,
-      "github": {
-        "stars": null,
-        "forks": null
-      },
-      "compatibility": {
-        "agent_skills": "unknown",
-        "chatgpt_native": "partial",
-        "chatgpt_connector": "partial",
-        "mcp_client": "partial",
-        "external_runtime": "optional",
-        "local_gui_cli": "optional"
-      },
-      "security": {
-        "review_status": "reviewed",
-        "risk_level": "medium"
-      },
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"partial\",\"mcp_client\":\"partial\",\"external_runtime\":\"optional\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "reviewed",
+      "security_risk_level": "medium",
       "tags": [
         "github",
         "due-diligence",
@@ -948,13 +2372,96 @@
       ],
       "evidence": [
         {
-          "title": "Исходный проектный бриф пользователя",
+          "title": "Project brief and repository research policy",
           "url": null,
           "checked_on": "2026-12-18",
-          "notes": "Определены требования к источникам, GitHub-метрикам, лицензиям, совместимости и безопасности."
+          "notes": "Defines the source hierarchy, GitHub metadata, license checks, compatibility and security requirements."
         }
       ],
+      "name": "Аудит внешних решений и источников",
+      "skill_name": "research-audit",
+      "description": "Investigates external AI skills, GitHub repositories, MCP servers, agent frameworks and scientific publications using primary sources. Use when selecting tools or making claims about current popularity, maintenance, licensing, pricing, security or compatibility.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; web/GitHub access and any executable runtime must be provided by the host.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "partial",
+        "mcp_client": "partial",
+        "external_runtime": "optional",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "medium"
+      },
       "path": "skills/research/research-audit/SKILL.md"
+    },
+    {
+      "id": "editorial-quality-review",
+      "kind": "skill",
+      "category": "writing",
+      "subcategory": "editing",
+      "display_name": "Редакторская проверка естественного и точного текста",
+      "summary": "Редактирует тексты под аудиторию, жанр и цель, сохраняя факты, терминологию и голос автора без обхода AI-детекторов.",
+      "source_type": "internal",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": "Внутренняя методика; требуется проверка на реальных задачах.",
+      "priority": "medium",
+      "pricing": "free",
+      "last_checked": "2026-12-18",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"optional\",\"external_runtime\":\"not-required\",\"local_gui_cli\":\"optional\"}",
+      "security_review_status": "reviewed",
+      "security_risk_level": "low",
+      "tags": [
+        "editing",
+        "writing-quality",
+        "readability",
+        "style",
+        "fact-checking",
+        "technical-writing"
+      ],
+      "evidence": [
+        {
+          "title": "Internal project requirements for human-centred editorial quality",
+          "url": null,
+          "checked_on": "2026-12-18",
+          "notes": "Focuses on natural readability, truthful claims and avoiding detector evasion."
+        }
+      ],
+      "name": "Редакторская проверка естественного и точного текста",
+      "skill_name": "editorial-quality-review",
+      "description": "Edits technical, academic, business and conversational writing for clarity, natural rhythm, audience fit and factual accuracy. Use to improve real editorial quality, not to disguise AI authorship or evade detectors.",
+      "license": "Internal",
+      "compatibility_text": "Portable Agent Skills file; host must provide the relevant tools and permissions.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "optional",
+        "external_runtime": "not-required",
+        "local_gui_cli": "optional"
+      },
+      "security": {
+        "review_status": "reviewed",
+        "risk_level": "low"
+      },
+      "path": "skills/writing/editorial-quality-review/SKILL.md"
     }
   ]
 }

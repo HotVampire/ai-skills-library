@@ -7,7 +7,7 @@ summary: Независимо проверяет результат по исх�
 status: draft
 tier: unassessed
 rating: null
-skills: [document-quality-check, software-project-workflow]
+skills: [document-quality-check, software-project-workflow, qa-test-planning, agent-evaluation, mcp-server-security-review, technical-calculation-check, repository-quality-audit, github-actions-engineering]
 integrations: [desktop-commander]
 inputs: [original_requirements, deliverable, test_environment]
 outputs: [test_report, defect_list, acceptance_status]

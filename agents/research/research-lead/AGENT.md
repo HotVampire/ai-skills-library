@@ -7,7 +7,7 @@ summary: Исследует инструменты, проекты, научны
 status: draft
 tier: unassessed
 rating: null
-skills: [research-audit]
+skills: [research-audit, agent-skill-authoring, agent-evaluation, saas-validation]
 integrations: [tinyfish-browser, github-connector]
 inputs: [research_question, scope, date_cutoff, target_environment]
 outputs: [comparative_report, evidence_register, recommendations, open_questions]

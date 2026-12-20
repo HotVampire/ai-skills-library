@@ -20,8 +20,8 @@ github:
 compatibility:
   chatgpt_native: connector
   chatgpt_connector: supported
-  mcp_client: supported
-  external_runtime: not_required
+  mcp_client: not-applicable
+  external_runtime: not-applicable
 security:
   permissions: [browser_session, websites_accessed_for_user_task]
   review_status: partial

@@ -7,7 +7,7 @@ summary: Разрабатывает стратегию продвижения н
 status: draft
 tier: unassessed
 rating: null
-skills: [research-audit]
+skills: [research-audit, saas-validation, editorial-quality-review, ui-ux-design-critique]
 integrations: [tinyfish-browser]
 inputs: [product, audience, geography, positioning, budget, channels]
 outputs: [marketing_strategy, content_plan, channel_tests, metric_framework]

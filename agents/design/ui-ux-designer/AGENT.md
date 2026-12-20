@@ -7,7 +7,7 @@ summary: Проектирует понятные, выразительные ц�
 status: draft
 tier: unassessed
 rating: null
-skills: [research-audit]
+skills: [research-audit, ui-ux-design-critique]
 integrations: [tinyfish-browser]
 inputs: [product_brief, audience, platform, brand_assets, constraints]
 outputs: [ux_flow, wireframes, visual_direction, design_spec, asset_list]

@@ -7,7 +7,7 @@ summary: Помогает изучать технические дисципли
 status: draft
 tier: unassessed
 rating: null
-skills: [document-quality-check, research-audit]
+skills: [document-quality-check, research-audit, rubric-driven-education, editorial-quality-review, qa-test-planning, technical-calculation-check]
 integrations: [desktop-commander]
 inputs: [assignment, methodology, examples, source_materials, learning_level]
 outputs: [explanation, worked_solution, report, lab_artifact, compliance_matrix]

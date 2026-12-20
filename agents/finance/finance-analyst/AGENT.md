@@ -7,7 +7,7 @@ summary: Анализирует денежные потоки, бюджеты, �
 status: draft
 tier: unassessed
 rating: null
-skills: [document-quality-check, research-audit]
+skills: [document-quality-check, research-audit, editorial-quality-review, qa-test-planning, financial-modeling]
 integrations: [desktop-commander]
 inputs: [income_expenses, goals, obligations, time_horizon, assumptions]
 outputs: [budget, cashflow_model, scenario_comparison, risk_notes, action_plan]

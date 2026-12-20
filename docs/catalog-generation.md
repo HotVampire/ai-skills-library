@@ -1,32 +1,100 @@
 # Автоматическая сборка каталога
 
-## Источники данных
+## 1. Источники
 
-- skills/**/SKILL.md — Skills;
-- agents/**/AGENT.md — профили агентов;
-- integrations/**/INTEGRATION.md — MCP, приложения, API и плагины.
+- skills/**/SKILL.md — переносимые Agent Skills;
+- agents/**/AGENT.md — профили-шаблоны ролей;
+- integrations/**/INTEGRATION.md — приложения, MCP, API и коннекторы.
 
-Каждый файл содержит YAML front matter с уникальным id и обязательными полями. Оригинальные карточки являются источником истины.
+Каждый первичный файл является источником истины для своей записи. CATALOG.md и catalog/index.json генерируются; вручную их не редактировать.
 
-## Генерируемые файлы
+## 2. Strict YAML / JSON
 
-- CATALOG.md — таблицы Skills, агентов и интеграций;
-- catalog/index.json — машиночитаемый каталог с метаданными и путями.
+scripts/repo_validation.py предоставляет:
+- YAML SafeLoader на базе YAML 1.2 для булевых значений: GitHub ключ on сохраняется строкой, true/false — bool;
+- запрет дублирующихся YAML mapping keys;
+- JSON loader с запретом повторяющихся object keys.
 
-Их нельзя редактировать вручную.
+Эти проверки защищают, в частности, GitHub Actions workflow и машинно-читаемые реестры от тихой потери значений при парсинге.
 
-## Локальный запуск
+## 3. Agent Skills и внутренняя модель
 
-    py -m pip install -r requirements.txt
+Для Skill обязательны стандартные name и description. Дополнительные поля: license, compatibility, metadata и allowed-tools по спецификации. Внутренняя metadata должна быть string-to-string.
+
+Каталог валидирует:
+- name, slug, длину, совпадение с папкой;
+- required metadata и unique ids;
+- категории, статусы и tier;
+- ISO dates для last_checked/evidence;
+- evidence schema;
+- tags;
+- полную 6-dimensional compatibility matrix;
+- допустимые security review/risk values;
+- 11 внутренних разделов;
+- references между agents, skills и integrations.
+
+Для профилей ролей проверяются YAML, идентификаторы, поля-массивы и cross references. Для integration cards проверяются compatibility dimensions и security metadata. Данные compatibility не должны выводить общую MCP-совместимость из факта подключения ChatGPT app.
+
+## 4. Генерируемые файлы
+
+- CATALOG.md — человекочитаемый список;
+- catalog/index.json — JSON records для скриптов и интеграций.
+
+Сборка детерминирована: не подставляет текущие даты, рейтинги или неизвестные сведения.
+
+## 5. Поиск Skills
+
+scripts/search_catalog.py предоставляет локальный zero-dependency поиск по ID, имени, description, summary, category и tags.
+
+Примеры из корня:
+    py scripts/search_catalog.py GitHub --kind skill
+    py scripts/search_catalog.py "financial model" --category personal-finance
+    py scripts/search_catalog.py --kind skill --status draft --json
+    py scripts/search_catalog.py --list-categories
+
+Фильтры: --kind, --category, --status, --tag, --limit. JSON result пригоден для последующей автоматизации; скрипт не исполняет инструкции найденного Skill.
+
+## 6. Локальная проверка
+
     py scripts/build_catalog.py
     py scripts/build_catalog.py --check
+    py scripts/search_catalog.py GitHub --kind skill
+    py -m unittest discover -s tests -v
+    py scripts/audit_repo.py --full
+    py scripts/audit_repo.py --full --json
 
-Флаг --check сравнивает актуальные результаты генерации с уже сохранёнными файлами и возвращает ненулевой код при устаревшем индексе.
+## 7. Структурированный аудит
 
-## CI
+scripts/audit_repo.py --full выдаёт результаты по каждому check:
+- PASS — проверка выполнена и прошла;
+- FAIL — найдено нарушение; полный audit возвращает ненулевой код;
+- WARNING — ограниченная проверка или известная неопределённость;
+- SKIPPED — проверка не выполнялась / инструмент или доступ недоступен.
 
-GitHub Actions запускает генератор для pull request и push. В PR workflow проверяет, что индекс обновлён. Workflow обновления индекса на push автоматически коммитит изменения генерации, если они есть.
+Отдельные проверки охватывают:
+- catalogue structure and generated outputs;
+- relative Markdown links, including path escape attempts;
+- configured known secret patterns in readable current files;
+- strict JSON/YAML parsing and duplicate keys;
+- Skill front matter;
+- Python syntax;
+- GitHub Actions trigger/permissions/pinning/no-write policy;
+- exact AGENT.md to Skills Matrix mapping;
+- one evaluation scenario per Skill;
+- repository policy files;
+- unit tests;
+- Git diff check, fsck and worktree status.
 
-## Детерминизм
+В режиме --json каждый check имеет имя, статус и описание; в payload присутствует summary counts. Общий exit code равен 1 только при FAIL. WARNING/SKIPPED явно сохраняются и не маскируются под PASS.
 
-Генератор не подставляет текущую дату, звёзды, рейтинги или неизвестные значения. Он сортирует результаты стабильно и не изменяет первичные карточки.
+## 8. Безопасность и ограничения
+
+- Configured secret-pattern scan — ограниченный поиск нескольких известных token formats в текстах текущей рабочей копии. Не проверяет все возможные секреты и всю Git history.
+- Gitleaks, Trivy, Semgrep, actionlint, zizmor и внешний skills-ref validator запускаются только если доступны и согласованы. В этой Phase инструменты отсутствуют и отмечаются SKIPPED.
+- Локальный workflow policy check не равен GitHub cloud execution и не проверяет все repository settings.
+- Dirty Git tree отмечается WARNING, но audit его не изменяет.
+- Отсутствие findings не является доказательством абсолютной безопасности.
+
+## 9. CI
+
+Оба локальных workflow имеют contents: read, external Actions закреплены по full commit SHA. CI только проверяет; генерация выполняется локально, commit/push и publication не автоматизированы. Удалённый GitHub может ещё содержать прежний workflow до отдельного разрешённого publish.

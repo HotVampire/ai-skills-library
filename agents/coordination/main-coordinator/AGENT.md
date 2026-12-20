@@ -7,7 +7,7 @@ summary: Принимает пользовательский запрос, оп�
 status: draft
 tier: unassessed
 rating: null
-skills: [task-intake, research-audit, document-quality-check]
+skills: [task-intake, orchestration-pattern-selection, research-audit, agent-skill-authoring, agent-evaluation]
 integrations: [desktop-commander, github-connector, tinyfish-browser]
 inputs: [user_request, files, constraints, acceptance_criteria]
 outputs: [task_plan, delegated_briefs, verified_result, completion_report]
