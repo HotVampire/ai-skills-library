@@ -1,7 +1,6 @@
 ---
 name: repository-quality-audit
 description: "Audits a software repository as a maintainable product: structure, architecture, source code, tests, dependencies, documentation, CI, generated files and developer workflow. Use before major changes, releases or repository handover."
-license: Internal
 compatibility: Portable Agent Skills package. Requires filesystem and Git read access; optional linters and scanners must be detected before use and must not be assumed installed.
 metadata:
   id: repository-quality-audit

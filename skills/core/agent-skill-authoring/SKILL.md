@@ -1,7 +1,6 @@
 ---
 name: "agent-skill-authoring"
 description: "Authors interoperable Agent Skills packages with valid SKILL.md YAML metadata, progressive disclosure, task-specific instructions, resources and validation. Use when creating, adapting or reviewing a reusable skill for a compatible agent."
-license: Internal
 compatibility: Portable Agent Skills file; host must provide the relevant tools and permissions.
 metadata:
   id: "agent-skill-authoring"

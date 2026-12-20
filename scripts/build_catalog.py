@@ -128,6 +128,18 @@ def _validate_checked_date(value: Any, *, field: str, rel_path: str) -> None:
         raise CatalogError(f"{rel_path}: {field} must use ISO date YYYY-MM-DD") from exc
 
 
+def _validate_project_license_claim(value: Any, *, field: str, rel_path: str) -> None:
+    """Reject the former pseudo-licence; omission means no permission is claimed."""
+    if value is None:
+        return
+    if not isinstance(value, str):
+        raise CatalogError(f"{rel_path}: {field} must be a string")
+    if value.strip().casefold() == "internal":
+        raise CatalogError(
+            f"{rel_path}: {field}='Internal' is not a licence; omit it until rights are confirmed"
+        )
+
+
 def _normalize_skill(
     front_matter: dict[str, Any], body: str, rel_path: str, path: Path
 ) -> dict[str, Any]:
@@ -151,8 +163,7 @@ def _normalize_skill(
         raise CatalogError(f"{rel_path}: description must not exceed 1024 characters")
 
     license_value = front_matter.get("license")
-    if license_value is not None and not isinstance(license_value, str):
-        raise CatalogError(f"{rel_path}: license must be a string")
+    _validate_project_license_claim(license_value, field="license", rel_path=rel_path)
     compatibility_text = front_matter.get("compatibility")
     if compatibility_text is not None:
         if not isinstance(compatibility_text, str):
@@ -167,6 +178,9 @@ def _normalize_skill(
             raise CatalogError(
                 f"{rel_path}: Agent Skills metadata values must all be strings"
             )
+    _validate_project_license_claim(
+        metadata.get("license"), field="metadata.license", rel_path=rel_path
+    )
 
     required_metadata = ("id", "kind", "category", "summary", "status")
     for key in required_metadata:

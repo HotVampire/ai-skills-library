@@ -1,7 +1,6 @@
 ---
 name: "release-management"
 description: "Prepares and verifies software releases with CI checks, versioning, backups, migrations, deployment steps, health checks and rollback plans. Use before publishing an application or changing a live environment."
-license: Internal
 compatibility: Portable Agent Skills file; use only the tools and runtime actually available in the host.
 metadata:
   id: "release-management"

@@ -1,7 +1,6 @@
 ---
 name: "api-integration"
 description: "Designs, integrates and debugs HTTP APIs, webhooks and third-party services with safe authentication, validation, retries and observability. Use for REST/GraphQL integrations and service-to-service workflows."
-license: Internal
 compatibility: Portable Agent Skills file; use only the tools and runtime actually available in the host.
 metadata:
   id: "api-integration"

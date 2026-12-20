@@ -1,7 +1,6 @@
 ---
 name: repository-security-audit
 description: "Reviews repository security and software supply-chain risks: secrets, dependencies, GitHub permissions, workflow trust boundaries, signing, provenance, SBOM and vulnerability scanners. Use before sharing source code, enabling automation or releasing software."
-license: Internal
 compatibility: Portable Agent Skills package. Requires read access to source and configuration; optional security scanners must be detected and their coverage/limitations documented.
 metadata:
   id: repository-security-audit

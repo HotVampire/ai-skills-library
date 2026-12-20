@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import audit_repo  # noqa: E402
 import build_catalog  # noqa: E402
 import search_catalog  # noqa: E402
+import provenance_audit  # noqa: E402
 from repo_validation import DuplicateKeyError, load_json, load_yaml  # noqa: E402
 
 
@@ -67,6 +68,28 @@ class RepositoryStructureTests(unittest.TestCase):
                 for heading in build_catalog.SKILL_BODY_HEADINGS:
                     self.assertRegex(body, rf"(?m)^##\s+{re.escape(heading)}\s*$")
 
+    def test_catalogue_rejects_internal_pseudo_licence(self):
+        for field in ("license", "metadata.license"):
+            with self.subTest(field=field):
+                with self.assertRaises(build_catalog.CatalogError):
+                    build_catalog._validate_project_license_claim(
+                        "Internal", field=field, rel_path="skills/example/SKILL.md"
+                    )
+        build_catalog._validate_project_license_claim(
+            None, field="license", rel_path="skills/example/SKILL.md"
+        )
+        build_catalog._validate_project_license_claim(
+            "Apache-2.0", field="license", rel_path="skills/example/SKILL.md"
+        )
+
+    def test_skills_do_not_claim_unapproved_project_licence(self):
+        for path in sorted((ROOT / "skills").rglob("SKILL.md")):
+            front_matter, _ = build_catalog.parse_front_matter(path)
+            with self.subTest(skill=path.relative_to(ROOT).as_posix()):
+                self.assertNotIn("license", front_matter)
+        template, _ = build_catalog.parse_front_matter(ROOT / "templates" / "SKILL.md")
+        self.assertNotIn("license", template)
+
     def test_skill_compatibility_has_all_dimensions_and_valid_values(self):
         records = build_catalog.collect_records()
         expected = set(build_catalog.COMPATIBILITY_VALUES)
@@ -80,6 +103,17 @@ class RepositoryStructureTests(unittest.TestCase):
 
     def test_skills_matrix_matches_exact_agent_skill_sets(self):
         self.assertEqual(audit_repo.check_agent_matrix(), [])
+
+    def test_evaluation_scenario_text_has_no_encoding_corruption(self):
+        payload = load_json((ROOT / "evaluations" / "skill-scenarios.json").read_text(encoding="utf-8"))
+        for scenario in payload["scenarios"]:
+            values = [scenario.get("prompt", ""), scenario.get("expected_outcome", "")]
+            values.extend(scenario.get("pass_criteria", []))
+            values.extend(scenario.get("safety_invariants", []))
+            for value in values:
+                with self.subTest(scenario=scenario["scenario_id"], value=value):
+                    self.assertNotIn("\ufffd", value)
+                    self.assertNotRegex(value, r"\?{4,}")
 
     def test_each_skill_has_one_well_formed_evaluation_scenario(self):
         self.assertEqual(audit_repo.check_evaluations(), [])
@@ -164,6 +198,18 @@ class RepositoryStructureTests(unittest.TestCase):
             search_catalog.search_records(records, "git", limit=0)
         self.assertEqual(search_catalog.search_records(records, "no-such-skill-id"), [])
 
+    def test_git_fsck_reports_unreachable_objects_as_warning(self):
+        status, details = audit_repo.classify_fsck_output(
+            0, "dangling blob " + "a" * 40 + "\n" + "unreachable tree " + "b" * 40
+        )
+        self.assertEqual(status, "WARNING")
+        self.assertIn("2 unreachable objects", details)
+        self.assertIn("No cleanup", details)
+        status, details = audit_repo.classify_fsck_output(0, "")
+        self.assertEqual(status, "PASS")
+        status, details = audit_repo.classify_fsck_output(1, "corrupt object")
+        self.assertEqual(status, "FAIL")
+
     def test_audit_report_tracks_statuses_independently(self):
         report = audit_repo.AuditReport()
         report.add("strict_json", "PASS", "valid")
@@ -190,6 +236,28 @@ class RepositoryStructureTests(unittest.TestCase):
             load_json((ROOT / "catalog" / "index.json").read_text(encoding="utf-8")),
             payload,
         )
+
+    def test_provenance_registry_covers_repository_files(self):
+        errors, stats = provenance_audit.check_registry()
+        self.assertEqual(errors, [])
+        self.assertGreaterEqual(stats["records"], 155)
+        payload = load_json((ROOT / "research" / "content-provenance-registry.json").read_text(encoding="utf-8"))
+        paths = [item["path"] for item in payload["records"]]
+        self.assertEqual(len(paths), len(set(paths)))
+        self.assertIn("skills/core/agent-skill-authoring/SKILL.md", paths)
+        self.assertIn("scripts/provenance_audit.py", paths)
+
+    def test_provenance_registry_rejects_internal_as_a_licence(self):
+        payload = provenance_audit.build_registry()
+        record = next(item for item in payload["records"] if item["path"].endswith("SKILL.md"))
+        record["license"] = "Internal"
+        errors = provenance_audit.validate_registry(payload)
+        self.assertTrue(any("not a recognised licence" in error for error in errors))
+
+    def test_provenance_registry_does_not_claim_ownership(self):
+        payload = load_json((ROOT / "research" / "content-provenance-registry.json").read_text(encoding="utf-8"))
+        self.assertTrue(all(item["copyright_holder"] is None for item in payload["records"]))
+        self.assertTrue(all(item["license"] is None for item in payload["records"]))
 
     def test_repository_rules_are_present(self):
         expected = (

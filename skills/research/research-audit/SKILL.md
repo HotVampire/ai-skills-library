@@ -1,7 +1,6 @@
 ---
 name: research-audit
 description: Investigates external AI skills, GitHub repositories, MCP servers, agent frameworks and scientific publications using primary sources. Use when selecting tools or making claims about current popularity, maintenance, licensing, pricing, security or compatibility.
-license: Internal
 compatibility: Portable Agent Skills file; web/GitHub access and any executable runtime must be provided by the host.
 metadata:
   id: research-audit

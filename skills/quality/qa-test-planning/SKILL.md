@@ -1,7 +1,6 @@
 ---
 name: "qa-test-planning"
 description: "Creates risk-based test plans, acceptance criteria, test cases and regression coverage for software, APIs, user interfaces and agent workflows. Use before implementation sign-off or when a defect needs reproducible testing."
-license: Internal
 compatibility: Portable Agent Skills file; use only the tools and runtime actually available in the host.
 metadata:
   id: "qa-test-planning"

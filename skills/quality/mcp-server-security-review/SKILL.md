@@ -1,7 +1,6 @@
 ---
 name: "mcp-server-security-review"
 description: "Assesses an MCP server before connection by inspecting its publisher, code, package, transport, tools, prompts, resources, permissions, secrets, network access and supply-chain risks. Use before installing or authorizing any new MCP server."
-license: Internal
 compatibility: Portable Agent Skills file; host must provide the relevant tools and permissions.
 metadata:
   id: "mcp-server-security-review"

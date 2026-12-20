@@ -1,7 +1,6 @@
 ---
 name: task-intake
 description: Converts a user request into a proportionate execution brief with deliverable, inputs, constraints, risk level, tool availability and acceptance criteria. Use at the start of multi-step work or when ownership and verification need to be explicit.
-license: Internal
 compatibility: Portable Agent Skills file; execution depends on the host's available tools and permissions.
 metadata:
   id: task-intake

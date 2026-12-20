@@ -1,7 +1,6 @@
 ---
 name: "editorial-quality-review"
 description: "Edits technical, academic, business and conversational writing for clarity, natural rhythm, audience fit and factual accuracy. Use to improve real editorial quality, not to disguise AI authorship or evade detectors."
-license: Internal
 compatibility: Portable Agent Skills file; host must provide the relevant tools and permissions.
 metadata:
   id: "editorial-quality-review"

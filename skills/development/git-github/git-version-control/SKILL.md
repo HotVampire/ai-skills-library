@@ -1,7 +1,6 @@
 ---
 name: git-version-control
 description: Manages Git repositories safely across working trees, staging, branches, remotes and history. Use for repository inspection, commits, merges, rebases, conflict resolution, tags, bisect, worktrees and recovery from mistakes.
-license: Internal
 compatibility: Portable Agent Skills package. Requires a host that provides Git CLI or an equivalent Git client; command availability and OS-specific syntax must be checked before use.
 metadata:
   id: git-version-control

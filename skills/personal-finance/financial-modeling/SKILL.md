@@ -1,7 +1,6 @@
 ---
 name: "financial-modeling"
 description: "Builds transparent personal or business financial models from supplied income, expenses, debts and assumptions. Use for budgets, cash flow, debt schedules, SaaS unit economics and scenario comparisons."
-license: Internal
 compatibility: Portable Agent Skills file; host must provide tools/runtime required by the task.
 metadata:
   id: "financial-modeling"

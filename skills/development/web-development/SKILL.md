@@ -1,7 +1,6 @@
 ---
 name: "web-development"
 description: "Plans, builds and reviews responsive web applications across frontend, backend, APIs and databases. Use for HTML, CSS, JavaScript/TypeScript, React, Next.js, Node.js and full-stack development tasks."
-license: Internal
 compatibility: Portable Agent Skills file; use only the tools and runtime actually available in the host.
 metadata:
   id: "web-development"

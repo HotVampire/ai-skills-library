@@ -50,3 +50,14 @@
 Реестры — выборка на дату snapshot, не исчерпывающий каталог всего рынка. Stars/forks — показатель популярности/активности, не качества. Лицензии, стоимость и совместимость требуют проверки для каждого конкретного файла, package, client и runtime.
 
 Списки установленного ПО получены с текущего локального устройства и могут измениться. Неустановленный инструмент не отмечается как проверенный; mock/manual validation не равны полной интеграционной проверке. Сценарии в evaluations/skill-scenarios.json описаны, но не исполнены; все 25 остаются not_run.
+
+
+## Phase 3.2 ? Copyright, licensing and attribution
+
+- copyright-licensing-audit.md ? scope, findings, source licences, risks and recommended project model.
+- content-provenance-registry.json ? machine-readable file-level origin/source registry.
+- third-party-attributions.md ? upstream sources, licences and actual use/attribution scope.
+- license-compatibility-matrix.md ? detected and candidate licence conditions and compatibility caveats.
+- copyright-remediation-plan.md ? prioritized issues and outstanding rightsholder decisions.
+
+The registry is a provenance inventory, not proof of legal title or permission to redistribute.

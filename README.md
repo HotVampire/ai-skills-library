@@ -2,7 +2,7 @@
 
 Персональная библиотека переносимых Agent Skills, профилей ролей, интеграций и инженерных правил для работы с задачами и программными проектами.
 
-> **Локальное состояние на 20.12.2026:** Phase 2, Phase 3 и Phase 3.1 изменения находятся в локальной рабочей копии и ещё не опубликованы. В каталоге — 25 внутренних Skills, 12 профилей специалистов и 3 карточки интеграций. Все Skills сохраняют статус draft, поскольку behavioral evaluation в целевом Agent Runtime ещё не выполнена.
+> **State as of 2026-12-20:** Phase 2, Phase 3, and Phase 3.1 were published to `main` in commit `b9e315c`. The catalogue contains 25 Skills, 12 role profiles, and 3 integration cards. All Skills remain `draft` because behavioral evaluation in a target Agent Runtime has not been run.
 
 ## Принципы
 
@@ -30,6 +30,7 @@
     py -m unittest discover -s tests -v
     py scripts/audit_repo.py --full
     py scripts/audit_repo.py --full --json
+    py scripts/provenance_audit.py --check
 
 ## Поиск по каталогу
 
@@ -110,3 +111,7 @@ GitHub Actions выполняет read-only проверку с contents: read �
 ## Цель
 
 Построить расширяемую рабочую среду, которая подбирает минимально достаточные компетенции и инструменты, безопасно выполняет задачу и независимо проверяет результат.
+
+## Copyright and licensing
+
+The repository has no approved project-wide licence. Do not interpret `license: Internal` as a licence; the field is absent from all current Skills until the rights-holder and grant are confirmed. Public availability on GitHub is not general permission to copy, adapt, or redistribute copyrighted content. See `research/copyright-licensing-audit.md`, `research/content-provenance-registry.json`, `research/third-party-attributions.md`, `research/license-compatibility-matrix.md`, and `research/copyright-remediation-plan.md`. No root `LICENSE` or `NOTICE` is created until the rightsholder and licence decision are confirmed.

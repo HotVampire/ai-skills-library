@@ -17,6 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_catalog  # noqa: E402
+import provenance_audit  # noqa: E402
 from repo_validation import load_json, load_yaml  # noqa: E402
 
 SKIP_PARTS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "node_modules"}
@@ -349,6 +350,18 @@ def run_command(args: list[str], timeout: int = 60) -> subprocess.CompletedProce
                           capture_output=True, check=False, timeout=timeout)
 
 
+def classify_fsck_output(returncode: int, output: str) -> tuple[str, str]:
+    if returncode != 0:
+        return "FAIL", output.strip() or f"git fsck exited with code {returncode}"
+    unreachable = re.findall(r"(?m)^(?:dangling|unreachable) (?:blob|tree|commit|tag) [0-9a-f]{40}$", output)
+    if unreachable:
+        return "WARNING", (
+            f"Object database readable; found {len(unreachable)} unreachable objects "
+            "(not reachable from current refs). No cleanup or pruning performed."
+        )
+    return "PASS", output.strip() or "No issues reported"
+
+
 def run_audit(full: bool = False) -> AuditReport:
     report = AuditReport()
     files = iter_files()
@@ -386,6 +399,13 @@ def run_audit(full: bool = False) -> AuditReport:
         report.add("agent_skills_matrix", "FAIL" if errors else "PASS", "; ".join(errors[:20]) if errors else "All role skill sets exactly match AGENT.md")
         errors = check_evaluations()
         report.add("skill_evaluation_scenarios", "FAIL" if errors else "PASS", "; ".join(errors[:20]) if errors else "One valid planned/not-run scenario for each Skill")
+        provenance_errors, provenance_stats = provenance_audit.check_registry()
+        if provenance_errors:
+            report.add("provenance_registry", "FAIL", "; ".join(provenance_errors[:20]))
+        elif provenance_stats["unknown_licences"] or provenance_stats["unknown_rightsholders"]:
+            report.add("provenance_registry", "WARNING", f"{provenance_stats['records']} file records; {provenance_stats['unknown_licences']} licences and {provenance_stats['unknown_rightsholders']} rightsholders remain unverified; schema/coverage valid")
+        else:
+            report.add("provenance_registry", "PASS", f"{provenance_stats['records']} file records; all provenance entries structurally valid")
         missing = [x for x in REQUIRED_RULES if not (ROOT / "rules" / x).is_file()]
         report.add("repository_rules", "FAIL" if missing else "PASS", f"Missing: {missing}" if missing else f"All {len(REQUIRED_RULES)} required policies exist")
 
@@ -406,7 +426,11 @@ def run_audit(full: bool = False) -> AuditReport:
             try:
                 result = run_command(command, 120)
                 out = (result.stdout + result.stderr).strip()
-                report.add(name, "PASS" if result.returncode == 0 else "FAIL", out or ("No issues reported" if result.returncode == 0 else f"Exit {result.returncode}"))
+                if name == "git_fsck":
+                    status, details = classify_fsck_output(result.returncode, out)
+                else:
+                    status, details = ("PASS", out or "No issues reported") if result.returncode == 0 else ("FAIL", out or f"Exit {result.returncode}")
+                report.add(name, status, details)
             except (OSError, subprocess.TimeoutExpired) as exc:
                 report.add(name, "SKIPPED", str(exc))
 

@@ -1,7 +1,6 @@
 ---
 name: "rubric-driven-education"
 description: "Completes and reviews educational assignments against the exact methodology, variant, instructor examples and source data. Use for university labs, reports, practice diaries and technical calculations."
-license: Internal
 compatibility: Portable Agent Skills file; host must provide the relevant tools and permissions.
 metadata:
   id: "rubric-driven-education"

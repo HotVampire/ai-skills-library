@@ -1,7 +1,6 @@
 ---
 name: github-repository-management
 description: "Manages GitHub repositories and collaboration workflows: Issues, Pull Requests, reviews, branches, labels, milestones, releases, permissions, API and GitHub CLI. Use to plan or maintain work on GitHub without bypassing repository governance."
-license: Internal
 compatibility: Portable Agent Skills package. Requires a supported GitHub interface (web UI, GitHub CLI, REST/GraphQL API or an explicitly connected app); available permissions differ by host and account.
 metadata:
   id: github-repository-management

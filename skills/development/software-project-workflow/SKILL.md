@@ -1,7 +1,6 @@
 ---
 name: software-project-workflow
 description: Safely inspects, edits, tests and documents an existing software repository while preserving its architecture and user changes. Use for Python, web applications, APIs, bots, GitHub projects and deployment preparation.
-license: Internal
 compatibility: Portable Agent Skills file; requires a host with filesystem and terminal tools for repository operations.
 metadata:
   id: software-project-workflow

@@ -1,7 +1,6 @@
 ---
 name: "ui-ux-design-critique"
 description: "Researches user needs, structures interfaces, critiques visual hierarchy and interaction flows, and produces implementation-ready UI/UX specifications. Use for websites, dashboards, SaaS products and design systems."
-license: Internal
 compatibility: Portable Agent Skills file; use only the tools and runtime actually available in the host.
 metadata:
   id: "ui-ux-design-critique"

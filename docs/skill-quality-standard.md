@@ -58,8 +58,7 @@
 Минимально необходимы:
 - id, kind=skill, category, summary, status;
 - display_name, priority, tier;
-- source_type, source_url, upstream_repository;
-- license, pricing, last_checked, last_activity;
+- source_type, source_url, upstream_repository, pricing, last_checked, last_activity;
 - github_stars, github_forks или пустая строка, если неизвестны;
 - compatibility_matrix — JSON object в виде строки;
 - security_review_status, security_risk_level;
@@ -162,7 +161,7 @@ build_catalog.py проверяет:
 - agent/integration references;
 - актуальность CATALOG.md и catalog/index.json.
 
-audit_repo.py --full дополнительно проверяет JSON/YAML и duplicate keys, Python syntax, relative Markdown links, точное соответствие Skills Matrix профилям, наличие evaluation scenario на каждый Skill, GitHub Actions policy, repository rules, tests, diff check и Git fsck.
+audit_repo.py --full дополнительно проверяет JSON/YAML и duplicate keys, Python syntax, relative Markdown links, точное соответствие Skills Matrix профилям, наличие evaluation scenario на каждый Skill, GitHub Actions policy, repository rules, tests, diff check и Git fsck. Provenance-registry coverage and unverified rights are reported as WARNING, not legal clearance.
 
 Автоматические проверки формата не доказывают поведенческую полезность Skills.
 
@@ -185,3 +184,15 @@ Skill не проходит внутренний review, если:
 - Vercel Skills CLI: https://github.com/vercel-labs/skills
 
 **Ограничение:** локальные проверки реализованы в библиотеке. Внешний skills-ref validate в этой фазе не устанавливался и не запускался.
+
+
+
+## 12. Copyright, provenance and licence fields
+
+- The Agent Skills `license` field is optional. Set it only when the applicable rightsholder, licence scope and redistribution permission are confirmed.
+- Never use `Internal` as a licence: it is not an SPDX identifier and does not grant any rights.
+- When the licence is absent or unverified, omit the `license` field. The generated catalogue displays `unknown`; this does not mean public domain or open-source permission.
+- For Skills informed by external documentation, record primary sources and the date checked. Distinguish original project wording and procedures from material actually adapted from a third party.
+- Do not copy another Skill, source file, template, table, image, font or text until the exact upstream file, applicable LICENSE/NOTICE and derivative-work conditions have been checked.
+- Upstream source authors and rightsholders are not the authors/rightsholders of this library's independent wording by default.
+- Track file provenance in `research/content-provenance-registry.json` and the legal-status findings in `research/copyright-licensing-audit.md`. The registry is not legal clearance.

@@ -7,7 +7,7 @@
 3. В front matter укажи обязательные Agent Skills fields: name и description.
 4. name должен быть lowercase kebab-case, длиной 1–64 символа, без двойных/краевых дефисов и совпадать с именем папки.
 5. description должен быть непустым (до 1024 символов) и объяснять назначение и случаи активации.
-6. Дополнительные поля стандарта license, compatibility, metadata и allowed-tools используй по документации. Все значения metadata должны быть строками.
+6. Use optional Agent Skills fields only for their documented purpose. `license` may be set only when the rights-holder, scope, and permission are confirmed. `Internal` is not a licence. All metadata values must be strings.
 7. В metadata укажи внутренний id, kind=skill, category, display_name, summary, status, tier, pricing, source и сведения о безопасности.
 8. Заполни 6 compatibility dimensions в metadata.compatibility_matrix: agent_skills, chatgpt_native, chatgpt_connector, mcp_client, external_runtime, local_gui_cli. Следуй docs/compatibility.md.
 9. Evidence record содержит title, checked_on (ISO date), notes и опциональный url.
@@ -43,8 +43,7 @@
 - канонический name и точный display name;
 - назначение, активацию, входы и выходы;
 - первоисточник и дату проверки, если есть external upstream;
-- лицензию или явное unknown;
-- коммерческую модель: free / freemium / paid / local-free / unknown;
+- Set a licence only when the applicable permission and source are verified; otherwise leave `license` absent and record the unknown status in the provenance registry.
 - совместимость: Agent Skills format, ChatGPT, connector, MCP client, external runtime и local GUI/CLI — независимо;
 - оценку качества и обоснование, если запись получила рейтинг;
 - ограничения, риски, инструменты и безопасные проверки.
@@ -60,6 +59,17 @@
 - считать популярность доказательством качества;
 - повышать статус до verified без теста и evidence.
 
+
+## Copyright, provenance and attribution
+
+- Record origin, source URL, specific upstream file/version, rightsholder only when confirmed, and the nature of any modifications.
+- A public GitHub repository or public documentation page does not automatically permit copying or redistribution.
+- Inspect the exact `LICENSE`, `NOTICE`, file headers, and licence scope before copying or adapting third-party material. Do not transfer a code licence to documentation or the reverse.
+- Do not assign one project licence to all materials without confirmation from the rightsholder. Do not create `LICENSE` or `NOTICE` on assumption.
+- Maintain `research/content-provenance-registry.json`; run `py scripts/provenance_audit.py --build --check` and the full repository audit.
+- The provenance registry validates traceability and coverage only; it is not proof of ownership or legal clearance.
+- If origin, permission, or licence is unknown, do not copy the material and explicitly record `Unknown / Unverified` or an absent licence.
+
 ## Проверки
 
     py scripts/build_catalog.py
@@ -68,6 +78,7 @@
     py -m unittest discover -s tests -v
     py scripts/audit_repo.py --full
     py scripts/audit_repo.py --full --json
+    py scripts/provenance_audit.py --check
     git diff --check
 
 ## Проверка обновлений и оценки

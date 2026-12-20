@@ -1,7 +1,6 @@
 ---
 name: "saas-validation"
 description: "Validates a SaaS product hypothesis through customer problem discovery, competitor mapping, demand signals, pricing tests, MVP scope and unit economics. Use before committing significant development time or money."
-license: Internal
 compatibility: Portable Agent Skills file; use only the tools and runtime actually available in the host.
 metadata:
   id: "saas-validation"

@@ -1,7 +1,6 @@
 ---
 name: github-actions-engineering
 description: Designs, reviews and troubleshoots GitHub Actions workflows, including triggers, permissions, runners, reusable workflows, caches, artifacts, environments and secure release automation. Use when automating repository checks or CI/CD on GitHub.
-license: Internal
 compatibility: Portable Agent Skills package. Requires GitHub Actions; local validation tools such as actionlint or zizmor are optional and must be detected before use.
 metadata:
   id: github-actions-engineering

@@ -1,7 +1,6 @@
 ---
 name: "desktop-commander-safe-operations"
 description: "Uses Desktop Commander for scoped local filesystem and terminal operations with path verification, backups, safe command execution and process monitoring. Use when an agent must work on a user's authorized Windows or Linux computer."
-license: Internal
 compatibility: Portable Agent Skills file; host must provide the relevant tools and permissions.
 metadata:
   id: "desktop-commander-safe-operations"

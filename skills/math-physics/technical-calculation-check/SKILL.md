@@ -1,7 +1,6 @@
 ---
 name: "technical-calculation-check"
 description: "Solves and verifies mathematical, physics and engineering calculations with explicit units, assumptions, formulas and independent checks. Use for electrical engineering, mechanics, lab work, numerical methods and technical reports."
-license: Internal
 compatibility: Portable Agent Skills file; host must provide tools/runtime required by the task.
 metadata:
   id: "technical-calculation-check"

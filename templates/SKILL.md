@@ -1,7 +1,6 @@
 ---
 name: my-skill
 description: Describe what this skill does and when an agent should activate it. Include task keywords and expected outcomes.
-license: Internal
 compatibility: Optional. State required tools, runtime, operating system or network access only when needed.
 metadata:
   id: my-skill

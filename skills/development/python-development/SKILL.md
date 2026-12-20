@@ -1,7 +1,6 @@
 ---
 name: "python-development"
 description: "Designs, implements, debugs and tests maintainable Python code, including scripts, packages, APIs, asynchronous tasks and data workflows. Use when a task involves an existing or new Python codebase."
-license: Internal
 compatibility: Portable Agent Skills file; use only the tools and runtime actually available in the host.
 metadata:
   id: "python-development"

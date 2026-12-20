@@ -1,7 +1,6 @@
 ---
 name: "orchestration-pattern-selection"
 description: "Selects the smallest suitable orchestration pattern for a task: direct execution, sequential workflow, parallel workers, supervisor routing, graph runtime or human approval. Use when designing multi-step or multi-agent systems."
-license: Internal
 compatibility: Portable Agent Skills file; host must provide the relevant tools and permissions.
 metadata:
   id: "orchestration-pattern-selection"

@@ -1,7 +1,6 @@
 ---
 name: document-quality-check
 description: Reviews and edits DOCX, XLSX and PPTX against the supplied methodology, examples and acceptance criteria. Use for university reports, practice diaries, spreadsheets, financial models and presentations where formatting and correctness both matter.
-license: Internal
 compatibility: Portable Agent Skills file; Office file operations require suitable document libraries or an installed Office application where visual verification is needed.
 metadata:
   id: document-quality-check

@@ -1,7 +1,6 @@
 ---
 name: "agent-evaluation"
 description: "Designs repeatable evaluations for AI agents, Skills and multi-step workflows using task datasets, expected outcomes, tool traces, safety checks and human review. Use before promoting a Skill or agent profile from draft to verified."
-license: Internal
 compatibility: Portable Agent Skills file; host must provide the relevant tools and permissions.
 metadata:
   id: "agent-evaluation"

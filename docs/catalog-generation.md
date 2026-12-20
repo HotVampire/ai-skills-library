@@ -98,3 +98,15 @@ scripts/audit_repo.py --full выдаёт результаты по каждом
 ## 9. CI
 
 Оба локальных workflow имеют contents: read, external Actions закреплены по full commit SHA. CI только проверяет; генерация выполняется локально, commit/push и publication не автоматизированы. Удалённый GitHub может ещё содержать прежний workflow до отдельного разрешённого publish.
+
+
+## Copyright / provenance metadata
+
+The optional Agent Skills `license` front-matter field must not be populated with `Internal`. If the applicable rights-holder and permission are not confirmed, leave the field absent; the generated catalog will display `unknown`. Do not infer permissions from source links, file extensions, public availability, or the presence of a licence in another project.
+
+The repository-level source register is generated/checked with:
+
+    py scripts/provenance_audit.py --build --check
+    py scripts/provenance_audit.py --check --json
+
+This verifies registry structure and repository coverage only. It is not legal advice and does not establish copyright ownership or licence compatibility.
