@@ -9,7 +9,7 @@ metadata:
   subcategory: repository-security
   display_name: Аудит безопасности репозитория и цепочки поставок
   summary: Проверка секретов, зависимостей, workflow, разрешений и supply-chain угроз.
-  source_type: internal
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: draft

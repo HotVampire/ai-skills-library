@@ -9,7 +9,7 @@ metadata:
   subcategory: "engineering"
   display_name: "Технические расчёты и независимая проверка"
   summary: "Решает и независимо проверяет математические и технические расчёты с размерностями, исходными данными, допущениями и контролем округления."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

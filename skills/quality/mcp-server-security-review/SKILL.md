@@ -9,7 +9,7 @@ metadata:
   subcategory: "security"
   display_name: "Аудит безопасности MCP-серверов"
   summary: "Проверяет MCP-сервер до подключения: код, издателя, transport, инструменты, разрешения, секреты, сетевые обращения и supply chain."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

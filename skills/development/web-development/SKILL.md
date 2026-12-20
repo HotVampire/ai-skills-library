@@ -9,7 +9,7 @@ metadata:
   subcategory: "web"
   display_name: "Разработка веб-приложений"
   summary: "Проектирует и реализует веб-приложения с учётом семантики, адаптивности, архитектуры, доступности, производительности и безопасности."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

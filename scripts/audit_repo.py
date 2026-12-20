@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_catalog  # noqa: E402
 import provenance_audit  # noqa: E402
+import library_registry  # noqa: E402
 from repo_validation import load_json, load_yaml  # noqa: E402
 
 SKIP_PARTS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "node_modules"}
@@ -399,13 +400,32 @@ def run_audit(full: bool = False) -> AuditReport:
         report.add("agent_skills_matrix", "FAIL" if errors else "PASS", "; ".join(errors[:20]) if errors else "All role skill sets exactly match AGENT.md")
         errors = check_evaluations()
         report.add("skill_evaluation_scenarios", "FAIL" if errors else "PASS", "; ".join(errors[:20]) if errors else "One valid planned/not-run scenario for each Skill")
-        provenance_errors, provenance_stats = provenance_audit.check_registry()
-        if provenance_errors:
-            report.add("provenance_registry", "FAIL", "; ".join(provenance_errors[:20]))
-        elif provenance_stats["unknown_licences"] or provenance_stats["unknown_rightsholders"]:
-            report.add("provenance_registry", "WARNING", f"{provenance_stats['records']} file records; {provenance_stats['unknown_licences']} licences and {provenance_stats['unknown_rightsholders']} rightsholders remain unverified; schema/coverage valid")
+        library_errors, library_stats = library_registry.check_registry()
+        if library_errors:
+            report.add("library_provenance_registry", "FAIL", "; ".join(library_errors[:20]))
+        elif library_stats["unknown_catalogue_items"] or library_stats["unknown_file_rights"]:
+            report.add(
+                "library_provenance_registry",
+                "WARNING",
+                f"{library_stats['files']} files; {library_stats['catalogue_items']} catalogue items "
+                f"({library_stats['unknown_catalogue_items']} remain unknown); "
+                f"{library_stats['external_references']} references; {library_stats['rights_evidence']} "
+                "scoped primary-source rights records. Unknown rights are intentional, not a technical failure."
+            )
         else:
-            report.add("provenance_registry", "PASS", f"{provenance_stats['records']} file records; all provenance entries structurally valid")
+            report.add("library_provenance_registry", "PASS", "Personal-library registry and all rights fields are structurally valid")
+
+        legacy_path = ROOT / "research" / "content-provenance-registry.json"
+        try:
+            legacy_payload = load_json(legacy_path.read_text(encoding="utf-8-sig"))
+            legacy_ok = legacy_payload.get("schema_version") == 1 and isinstance(legacy_payload.get("records"), list)
+            report.add(
+                "phase_3_2_provenance_snapshot",
+                "PASS" if legacy_ok else "FAIL",
+                f"Historical Phase 3.2 snapshot preserved; {len(legacy_payload.get('records', []))} records. Its heuristic origin labels are not current rights assertions."
+            )
+        except (OSError, UnicodeError, ValueError) as exc:
+            report.add("phase_3_2_provenance_snapshot", "FAIL", f"Historical snapshot unavailable: {exc}")
         missing = [x for x in REQUIRED_RULES if not (ROOT / "rules" / x).is_file()]
         report.add("repository_rules", "FAIL" if missing else "PASS", f"Missing: {missing}" if missing else f"All {len(REQUIRED_RULES)} required policies exist")
 

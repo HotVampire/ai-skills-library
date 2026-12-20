@@ -104,9 +104,9 @@ scripts/audit_repo.py --full выдаёт результаты по каждом
 
 The optional Agent Skills `license` front-matter field must not be populated with `Internal`. If the applicable rights-holder and permission are not confirmed, leave the field absent; the generated catalog will display `unknown`. Do not infer permissions from source links, file extensions, public availability, or the presence of a licence in another project.
 
-The repository-level source register is generated/checked with:
+The current personal-library register is generated/checked with:
 
-    py scripts/provenance_audit.py --build --check
-    py scripts/provenance_audit.py --check --json
+    py scripts/library_registry.py --build --check
+    py scripts/library_registry.py --check --json
 
-This verifies registry structure and repository coverage only. It is not legal advice and does not establish copyright ownership or licence compatibility.
+The current registry separates repository files, catalogue items, external references and scoped rights evidence. Its defaults are unknown/null; URL presence, Git metadata and the legacy source_type field do not determine origin or permissions. The Phase 3.2 registry and scripts/provenance_audit.py are retained as a historical snapshot/tool and must not be rebuilt for current governance. The current registry is not legal advice and does not establish copyright ownership or licence compatibility.

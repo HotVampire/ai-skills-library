@@ -9,7 +9,7 @@ metadata:
   subcategory: git-github
   display_name: Управление GitHub-репозиториями
   summary: Организация совместной разработки, Issues, PR, разрешений и автоматизации через GitHub.
-  source_type: internal
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: draft

@@ -9,7 +9,7 @@ metadata:
   subcategory: github-actions
   display_name: Инженерия GitHub Actions
   summary: Безопасное проектирование, аудит и сопровождение CI/CD workflow GitHub Actions.
-  source_type: internal
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: draft

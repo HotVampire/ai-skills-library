@@ -9,7 +9,7 @@ metadata:
   subcategory: "python"
   display_name: "Разработка и сопровождение Python-проектов"
   summary: "Практический цикл Python-разработки: архитектура, типизация, ошибки, тесты, зависимости, API и безопасная работа с данными."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

@@ -9,7 +9,7 @@ metadata:
   subcategory: general
   display_name: Название навыка
   summary: Краткое описание задачи, которую решает навык.
-  source_type: internal
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: candidate

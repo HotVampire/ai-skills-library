@@ -9,7 +9,7 @@ metadata:
   subcategory: "planning"
   display_name: "Финансовое моделирование и денежные потоки"
   summary: "Строит прозрачные финансовые модели, бюджеты, cash flow, долговые графики, unit economics и сценарии, отделяя факты от допущений."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

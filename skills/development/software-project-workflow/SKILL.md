@@ -9,7 +9,7 @@ metadata:
   subcategory: software-engineering
   display_name: Работа с существующим программным репозиторием
   summary: Безопасно исследует, изменяет, тестирует, документирует и фиксирует программный проект без ненужных переписываний.
-  source_type: internal
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: draft

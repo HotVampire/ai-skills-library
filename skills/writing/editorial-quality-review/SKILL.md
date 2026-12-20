@@ -9,7 +9,7 @@ metadata:
   subcategory: "editing"
   display_name: "Редакторская проверка естественного и точного текста"
   summary: "Редактирует тексты под аудиторию, жанр и цель, сохраняя факты, терминологию и голос автора без обхода AI-детекторов."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

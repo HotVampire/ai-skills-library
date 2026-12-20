@@ -16,6 +16,7 @@ import audit_repo  # noqa: E402
 import build_catalog  # noqa: E402
 import search_catalog  # noqa: E402
 import provenance_audit  # noqa: E402
+import library_registry  # noqa: E402
 from repo_validation import DuplicateKeyError, load_json, load_yaml  # noqa: E402
 
 
@@ -237,15 +238,16 @@ class RepositoryStructureTests(unittest.TestCase):
             payload,
         )
 
-    def test_provenance_registry_covers_repository_files(self):
-        errors, stats = provenance_audit.check_registry()
-        self.assertEqual(errors, [])
-        self.assertGreaterEqual(stats["records"], 155)
+    def test_phase_3_2_provenance_registry_is_preserved_as_historical_snapshot(self):
         payload = load_json((ROOT / "research" / "content-provenance-registry.json").read_text(encoding="utf-8"))
+        self.assertEqual(payload["schema_version"], 1)
         paths = [item["path"] for item in payload["records"]]
         self.assertEqual(len(paths), len(set(paths)))
+        self.assertEqual(len(paths), 161)
         self.assertIn("skills/core/agent-skill-authoring/SKILL.md", paths)
         self.assertIn("scripts/provenance_audit.py", paths)
+        # Phase 3.2 coverage is a frozen historical snapshot; current files are
+        # checked by library_registry rather than mutating the old record set.
 
     def test_provenance_registry_rejects_internal_as_a_licence(self):
         payload = provenance_audit.build_registry()
@@ -288,6 +290,186 @@ class RepositoryStructureTests(unittest.TestCase):
                 with self.subTest(skill=record["id"]):
                     self.assertTrue(record.get("last_checked"))
                     self.assertTrue(record.get("evidence"))
+
+
+class PersonalLibraryProvenanceTests(unittest.TestCase):
+    def test_origin_is_never_inferred_from_url_presence_or_legacy_source_type(self):
+        cases = (
+            {"source_type": "internal"},
+            {"source_url": "https://example.com/skill"},
+            {"upstream_repository": "https://github.com/example/repo"},
+            {},
+        )
+        for metadata in cases:
+            with self.subTest(metadata=metadata):
+                self.assertEqual(library_registry.resolve_origin(metadata), "unknown")
+        self.assertEqual(
+            library_registry.resolve_origin({"origin_type": "third_party", "source_type": "internal"}),
+            "third_party",
+        )
+
+    def test_catalogue_records_are_separate_from_files_and_external_links(self):
+        payload = library_registry.build_registry()
+        self.assertEqual(payload["record_counts"]["catalogue_items"], 40)
+        self.assertEqual(len(payload["catalogue_items"]), 40)
+        self.assertEqual(len(payload["file_records"]), payload["record_counts"]["files"])
+        self.assertNotEqual(
+            payload["catalogue_items"][0]["record_id"],
+            payload["catalogue_items"][0]["file_path"],
+        )
+        skill_items = [x for x in payload["catalogue_items"] if x["item_kind"] == "skill"]
+        self.assertEqual(len(skill_items), 25)
+        self.assertTrue(all(x["origin_type"] == "unknown" for x in skill_items))
+        self.assertTrue(all(x["material_category"] == "unknown" for x in skill_items))
+        self.assertTrue(all(x["original_author"] is None for x in skill_items))
+        self.assertTrue(all(x["copyright_holder"] is None for x in skill_items))
+        self.assertTrue(all(x["license"] is None for x in skill_items))
+        self.assertTrue(all(x["source_url"] is None for x in skill_items))
+
+    def test_external_reference_does_not_grant_storage_or_reuse_permission(self):
+        payload = library_registry.build_registry()
+        self.assertTrue(payload["source_records"])
+        for source in payload["source_records"]:
+            with self.subTest(url=source["source_url"]):
+                self.assertEqual(source["origin_type"], "reference_only")
+                self.assertEqual(source["material_category"], "reference_only")
+                self.assertIsNone(source["license"])
+                self.assertIsNone(source["license_verified"])
+                for field in library_registry.PERMISSIONS:
+                    self.assertIsNone(source[field])
+
+    def test_registry_keeps_source_url_and_license_url_in_separate_fields(self):
+        payload = library_registry.build_registry()
+        for item in payload["catalogue_items"]:
+            with self.subTest(item=item["catalog_id"]):
+                self.assertIn("source_url", item)
+                self.assertIn("canonical_url", item)
+                self.assertIn("license_url", item)
+                self.assertNotEqual(item.get("license_url"), item.get("source_url")) if item.get("license_url") and item.get("source_url") else None
+        self.assertTrue(all(x["license_url"].startswith("https://") for x in payload["rights_evidence"]))
+
+    def test_rights_evidence_does_not_leak_between_upstream_skill_folders(self):
+        payload = library_registry.build_registry()
+        rights = payload["rights_evidence"]
+        docx = library_registry.matching_rights_evidence(
+            "https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md", rights
+        )
+        comms = library_registry.matching_rights_evidence(
+            "https://github.com/anthropics/skills/blob/main/skills/internal-comms/SKILL.md", rights
+        )
+        pdf = library_registry.matching_rights_evidence(
+            "https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md", rights
+        )
+        self.assertIn("rights-anthropic-docx", docx)
+        self.assertNotIn("rights-anthropic-internal-comms", docx)
+        self.assertNotIn("rights-anthropic-pdf", docx)
+        self.assertIn("rights-anthropic-internal-comms", comms)
+        self.assertNotIn("rights-anthropic-docx", comms)
+        self.assertNotIn("rights-anthropic-pdf", comms)
+        self.assertIn("rights-anthropic-pdf", pdf)
+        self.assertNotIn("rights-anthropic-docx", pdf)
+
+        docs_path = library_registry.matching_rights_evidence(
+            "https://github.com/MicrosoftDocs/Agent-Skills/blob/main/unknown-skill/SKILL.md", rights
+        )
+        self.assertNotIn("rights-microsoftdocs-docs", docs_path)
+        self.assertNotIn("rights-microsoftdocs-code", docs_path)
+
+    def test_registry_links_rights_evidence_without_granting_it_to_the_catalogue(self):
+        payload = library_registry.build_registry()
+        evidence_ids = {item["id"] for item in payload["rights_evidence"]}
+        linked = [item for item in payload["source_records"] if item["rights_evidence_refs"]]
+        self.assertTrue(linked)
+        for source in linked:
+            self.assertTrue(set(source["rights_evidence_refs"]).issubset(evidence_ids))
+            self.assertIsNone(source["license"])
+            self.assertIsNone(source["license_verified"])
+        self.assertEqual(len(payload["pending_rights_checks"]), 5)
+        self.assertEqual(payload["record_counts"]["pending_rights_checks"], 5)
+
+    def test_registry_flags_invalid_source_and_licence_urls_in_catalogue_metadata(self):
+        candidate = {
+            "record_id": "example",
+            "origin_type": "unknown",
+            "material_category": "unknown",
+            "source_url": "htp:/broken-source",
+            "canonical_url": None,
+            "upstream_repository": None,
+            "license_url": "not-a-url",
+            "license_verified": None,
+            **{field: None for field in library_registry.PERMISSIONS},
+        }
+        errors = []
+        library_registry.validate_material_record(candidate, errors)
+        self.assertTrue(any("invalid source_url" in error for error in errors))
+        self.assertTrue(any("invalid license_url" in error for error in errors))
+
+    def test_registry_rejects_unverified_third_party_licence_claim(self):
+        candidate = {
+            "record_id": "example",
+            "origin_type": "third_party",
+            "material_category": "third_party_licensed",
+            "original_author": None,
+            "copyright_holder": None,
+            "license": "MIT",
+            "license_url": "https://example.com/LICENSE",
+            "license_verified": None,
+            **{field: None for field in library_registry.PERMISSIONS},
+        }
+        errors = []
+        library_registry.validate_material_record(candidate, errors)
+        self.assertTrue(any("verified licence" in e or "license_verified=true" in e for e in errors))
+
+    def test_registry_rejects_internal_as_licence_and_project_wide_rights(self):
+        payload = library_registry.build_registry()
+        item = payload["catalogue_items"][0]
+        item["project_license"] = "MIT"
+        errors = library_registry.validate_registry(payload)
+        self.assertTrue(any("project-wide licence" in e for e in errors))
+        item.pop("project_license")
+        item["license"] = "Internal"
+        item["license_verified"] = True
+        item["license_url"] = "https://example.com/license"
+        errors = library_registry.validate_registry(payload)
+        self.assertTrue(any("pseudo-licence" in e for e in errors))
+
+    def test_registry_detects_duplicate_file_and_source_records(self):
+        payload = library_registry.build_registry()
+        payload["file_records"].append(dict(payload["file_records"][0]))
+        errors = library_registry.validate_registry(payload)
+        self.assertTrue(any("duplicate record_id" in e or "duplicate file paths" in e for e in errors))
+        payload = library_registry.build_registry()
+        payload["source_records"][1]["record_id"] = payload["source_records"][0]["record_id"]
+        errors = library_registry.validate_registry(payload)
+        self.assertTrue(any("duplicate record_id" in e for e in errors))
+
+    def test_all_skill_frontmatter_no_longer_claims_internal_origin(self):
+        paths = sorted((ROOT / "skills").rglob("SKILL.md"))
+        self.assertEqual(len(paths), 25)
+        for path in paths:
+            front, _ = build_catalog.parse_front_matter(path)
+            with self.subTest(skill=path.parent.name):
+                self.assertEqual(front["metadata"].get("source_type"), "unknown")
+        template, _ = build_catalog.parse_front_matter(ROOT / "templates" / "SKILL.md")
+        self.assertEqual(template["metadata"].get("source_type"), "unknown")
+
+    def test_new_registry_is_valid_and_preserves_phase_3_2_snapshot(self):
+        errors, stats = library_registry.check_registry()
+        self.assertEqual(errors, [])
+        self.assertEqual(stats["catalogue_items"], 40)
+        self.assertEqual(stats["unknown_catalogue_items"], 40)
+        legacy = load_json((ROOT / "research" / "content-provenance-registry.json").read_text(encoding="utf-8"))
+        self.assertEqual(legacy["schema_version"], 1)
+        self.assertEqual(len(legacy["records"]), 161)
+        current_registry = library_registry.build_registry()
+        self.assertEqual(
+            current_registry["governance"]["phase_3_2_snapshot"]["commit"],
+            "c57e8e4b5efbf23702e3077e3eae14a1e3ceef8b",
+        )
+        self.assertEqual(
+            current_registry["repository"]["generation_base_commit"],
+            "c57e8e4b5efbf23702e3077e3eae14a1e3ceef8b",
+        )
 
 
 if __name__ == "__main__":

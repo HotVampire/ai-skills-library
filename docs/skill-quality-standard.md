@@ -58,7 +58,8 @@
 Минимально необходимы:
 - id, kind=skill, category, summary, status;
 - display_name, priority, tier;
-- source_type, source_url, upstream_repository, pricing, last_checked, last_activity;
+- source_type (legacy discovery hint only; never authorship evidence), source_url, upstream_repository, pricing, last_checked, last_activity;
+- origin_type and material_category are tracked in the central library registry; unknown is the default until evidence is checked;
 - github_stars, github_forks или пустая строка, если неизвестны;
 - compatibility_matrix — JSON object в виде строки;
 - security_review_status, security_risk_level;
@@ -195,4 +196,6 @@ Skill не проходит внутренний review, если:
 - For Skills informed by external documentation, record primary sources and the date checked. Distinguish original project wording and procedures from material actually adapted from a third party.
 - Do not copy another Skill, source file, template, table, image, font or text until the exact upstream file, applicable LICENSE/NOTICE and derivative-work conditions have been checked.
 - Upstream source authors and rightsholders are not the authors/rightsholders of this library's independent wording by default.
-- Track file provenance in `research/content-provenance-registry.json` and the legal-status findings in `research/copyright-licensing-audit.md`. The registry is not legal clearance.
+- Track current file, catalogue-item, external-reference and scoped rights records in research/library-materials-registry.json using scripts/library_registry.py.
+- Keep research/content-provenance-registry.json as the frozen Phase 3.2 historical snapshot; its URL-based Original/Referenced labels are not current origin evidence.
+- The current registry is traceability metadata, not legal clearance or ownership proof.

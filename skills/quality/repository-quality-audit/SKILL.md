@@ -9,7 +9,7 @@ metadata:
   subcategory: repository-engineering
   display_name: Комплексный аудит программного репозитория
   summary: Системная проверка архитектуры, кода, тестов, зависимостей, документации и качества репозитория.
-  source_type: internal
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: draft

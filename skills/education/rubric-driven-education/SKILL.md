@@ -9,7 +9,7 @@ metadata:
   subcategory: "assessment"
   display_name: "Работа по методичке и учебному заданию"
   summary: "Обеспечивает выполнение учебной работы по методичке, варианту и образцу с независимой проверкой расчётов и запретом на выдуманные данные."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

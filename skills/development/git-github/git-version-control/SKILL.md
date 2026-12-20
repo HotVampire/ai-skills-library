@@ -9,7 +9,7 @@ metadata:
   subcategory: git-github
   display_name: Git и управление версиями
   summary: Безопасное выполнение базовых и продвинутых Git-операций, работа с историей и восстановление.
-  source_type: internal
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: draft

@@ -8,31 +8,31 @@
 
 | Навык | Направление | Статус | Tier | Оценка | Источник / тип | Проверено |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Проверка SaaS-идеи и продуктовой гипотезы](skills/business/saas-validation/SKILL.md) | business | draft | unassessed | — | internal | 2026-12-18 |
-| [Приём и декомпозиция задач](skills/core/task-intake/SKILL.md) | core | draft | unassessed | — | internal | 2026-12-18 |
-| [Создание и валидация Agent Skills](skills/core/agent-skill-authoring/SKILL.md) | core | draft | unassessed | — | internal | 2026-12-18 |
-| [Проектирование и критика UI/UX](skills/design/ui-ux-design-critique/SKILL.md) | design | draft | unassessed | — | internal | 2026-12-18 |
-| [Git и управление версиями](skills/development/git-github/git-version-control/SKILL.md) | development | draft | unassessed | — | internal | — |
-| [Проектирование и подключение API](skills/development/api-integration/SKILL.md) | development | draft | unassessed | — | internal | 2026-12-18 |
-| [Работа с существующим программным репозиторием](skills/development/software-project-workflow/SKILL.md) | development | draft | unassessed | — | internal | 2026-12-18 |
-| [Разработка веб-приложений](skills/development/web-development/SKILL.md) | development | draft | unassessed | — | internal | 2026-12-18 |
-| [Разработка и сопровождение Python-проектов](skills/development/python-development/SKILL.md) | development | draft | unassessed | — | internal | 2026-12-18 |
-| [Управление GitHub-репозиториями](skills/development/git-github/github-repository-management/SKILL.md) | development | draft | unassessed | — | internal | — |
-| [Безопасная работа через Desktop Commander](skills/devops/desktop-commander-safe-operations/SKILL.md) | devops | draft | unassessed | — | internal | 2026-12-18 |
-| [Инженерия GitHub Actions](skills/devops/github-actions-engineering/SKILL.md) | devops | draft | unassessed | — | internal | — |
-| [Подготовка релиза и безопасный деплой](skills/devops/release-management/SKILL.md) | devops | draft | unassessed | — | internal | 2026-12-18 |
-| [Работа по методичке и учебному заданию](skills/education/rubric-driven-education/SKILL.md) | education | draft | unassessed | — | internal | 2026-12-18 |
-| [Технические расчёты и независимая проверка](skills/math-physics/technical-calculation-check/SKILL.md) | math-physics | draft | unassessed | — | internal | 2026-12-18 |
-| [Проверка документов по источнику и требованиям](skills/office/document-quality-check/SKILL.md) | office | draft | unassessed | — | internal | 2026-12-18 |
-| [Выбор архитектуры оркестрации агентов](skills/orchestration/orchestration-pattern-selection/SKILL.md) | orchestration | draft | unassessed | — | internal | 2026-12-18 |
-| [Финансовое моделирование и денежные потоки](skills/personal-finance/financial-modeling/SKILL.md) | personal-finance | draft | unassessed | — | internal | 2026-12-18 |
-| [Аудит безопасности MCP-серверов](skills/quality/mcp-server-security-review/SKILL.md) | quality | draft | unassessed | — | internal | 2026-12-18 |
-| [Аудит безопасности репозитория и цепочки поставок](skills/quality/repository-security-audit/SKILL.md) | quality | draft | unassessed | — | internal | — |
-| [Комплексный аудит программного репозитория](skills/quality/repository-quality-audit/SKILL.md) | quality | draft | unassessed | — | internal | — |
-| [Оценка и тестирование ИИ-агентов](skills/quality/agent-evaluation/SKILL.md) | quality | draft | unassessed | — | internal | 2026-12-18 |
-| [Планирование тестирования и тест-дизайн](skills/quality/qa-test-planning/SKILL.md) | quality | draft | unassessed | — | internal | 2026-12-18 |
-| [Аудит внешних решений и источников](skills/research/research-audit/SKILL.md) | research | draft | unassessed | — | internal | 2026-12-18 |
-| [Редакторская проверка естественного и точного текста](skills/writing/editorial-quality-review/SKILL.md) | writing | draft | unassessed | — | internal | 2026-12-18 |
+| [Проверка SaaS-идеи и продуктовой гипотезы](skills/business/saas-validation/SKILL.md) | business | draft | unassessed | — | unknown | 2026-12-18 |
+| [Приём и декомпозиция задач](skills/core/task-intake/SKILL.md) | core | draft | unassessed | — | unknown | 2026-12-18 |
+| [Создание и валидация Agent Skills](skills/core/agent-skill-authoring/SKILL.md) | core | draft | unassessed | — | unknown | 2026-12-18 |
+| [Проектирование и критика UI/UX](skills/design/ui-ux-design-critique/SKILL.md) | design | draft | unassessed | — | unknown | 2026-12-18 |
+| [Git и управление версиями](skills/development/git-github/git-version-control/SKILL.md) | development | draft | unassessed | — | unknown | — |
+| [Проектирование и подключение API](skills/development/api-integration/SKILL.md) | development | draft | unassessed | — | unknown | 2026-12-18 |
+| [Работа с существующим программным репозиторием](skills/development/software-project-workflow/SKILL.md) | development | draft | unassessed | — | unknown | 2026-12-18 |
+| [Разработка веб-приложений](skills/development/web-development/SKILL.md) | development | draft | unassessed | — | unknown | 2026-12-18 |
+| [Разработка и сопровождение Python-проектов](skills/development/python-development/SKILL.md) | development | draft | unassessed | — | unknown | 2026-12-18 |
+| [Управление GitHub-репозиториями](skills/development/git-github/github-repository-management/SKILL.md) | development | draft | unassessed | — | unknown | — |
+| [Безопасная работа через Desktop Commander](skills/devops/desktop-commander-safe-operations/SKILL.md) | devops | draft | unassessed | — | unknown | 2026-12-18 |
+| [Инженерия GitHub Actions](skills/devops/github-actions-engineering/SKILL.md) | devops | draft | unassessed | — | unknown | — |
+| [Подготовка релиза и безопасный деплой](skills/devops/release-management/SKILL.md) | devops | draft | unassessed | — | unknown | 2026-12-18 |
+| [Работа по методичке и учебному заданию](skills/education/rubric-driven-education/SKILL.md) | education | draft | unassessed | — | unknown | 2026-12-18 |
+| [Технические расчёты и независимая проверка](skills/math-physics/technical-calculation-check/SKILL.md) | math-physics | draft | unassessed | — | unknown | 2026-12-18 |
+| [Проверка документов по источнику и требованиям](skills/office/document-quality-check/SKILL.md) | office | draft | unassessed | — | unknown | 2026-12-18 |
+| [Выбор архитектуры оркестрации агентов](skills/orchestration/orchestration-pattern-selection/SKILL.md) | orchestration | draft | unassessed | — | unknown | 2026-12-18 |
+| [Финансовое моделирование и денежные потоки](skills/personal-finance/financial-modeling/SKILL.md) | personal-finance | draft | unassessed | — | unknown | 2026-12-18 |
+| [Аудит безопасности MCP-серверов](skills/quality/mcp-server-security-review/SKILL.md) | quality | draft | unassessed | — | unknown | 2026-12-18 |
+| [Аудит безопасности репозитория и цепочки поставок](skills/quality/repository-security-audit/SKILL.md) | quality | draft | unassessed | — | unknown | — |
+| [Комплексный аудит программного репозитория](skills/quality/repository-quality-audit/SKILL.md) | quality | draft | unassessed | — | unknown | — |
+| [Оценка и тестирование ИИ-агентов](skills/quality/agent-evaluation/SKILL.md) | quality | draft | unassessed | — | unknown | 2026-12-18 |
+| [Планирование тестирования и тест-дизайн](skills/quality/qa-test-planning/SKILL.md) | quality | draft | unassessed | — | unknown | 2026-12-18 |
+| [Аудит внешних решений и источников](skills/research/research-audit/SKILL.md) | research | draft | unassessed | — | unknown | 2026-12-18 |
+| [Редакторская проверка естественного и точного текста](skills/writing/editorial-quality-review/SKILL.md) | writing | draft | unassessed | — | unknown | 2026-12-18 |
 
 ## Профили агентов
 

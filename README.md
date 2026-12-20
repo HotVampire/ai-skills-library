@@ -2,7 +2,7 @@
 
 Персональная библиотека переносимых Agent Skills, профилей ролей, интеграций и инженерных правил для работы с задачами и программными проектами.
 
-> **State as of 2026-12-20:** Phase 2, Phase 3, and Phase 3.1 were published to `main` in commit `b9e315c`. The catalogue contains 25 Skills, 12 role profiles, and 3 integration cards. All Skills remain `draft` because behavioral evaluation in a target Agent Runtime has not been run.
+> **State as of 2026-12-20:** Phase 2, Phase 3, and Phase 3.1 were published in `b9e315c`; Phase 3.2 was published in `c57e8e4`. Phase 3.3 establishes personal-library provenance and source-rights governance. The catalogue contains 25 Skills, 12 role profiles, and 3 integration cards. All Skills remain `draft` because behavioral evaluation in a target Agent Runtime has not been run.
 
 ## Принципы
 
@@ -30,7 +30,7 @@
     py -m unittest discover -s tests -v
     py scripts/audit_repo.py --full
     py scripts/audit_repo.py --full --json
-    py scripts/provenance_audit.py --check
+    py scripts/library_registry.py --check --json
 
 ## Поиск по каталогу
 
@@ -112,6 +112,12 @@ GitHub Actions выполняет read-only проверку с contents: read �
 
 Построить расширяемую рабочую среду, которая подбирает минимально достаточные компетенции и инструменты, безопасно выполняет задачу и независимо проверяет результат.
 
-## Copyright and licensing
+## Личная библиотека и права
 
-The repository has no approved project-wide licence. Do not interpret `license: Internal` as a licence; the field is absent from all current Skills until the rights-holder and grant are confirmed. Public availability on GitHub is not general permission to copy, adapt, or redistribute copyrighted content. See `research/copyright-licensing-audit.md`, `research/content-provenance-registry.json`, `research/third-party-attributions.md`, `research/license-compatibility-matrix.md`, and `research/copyright-remediation-plan.md`. No root `LICENSE` or `NOTICE` is created until the rightsholder and licence decision are confirmed.
+AI Skills Library — личная коллекция и справочник, а не заявление о том, что владелец является автором всех включённых материалов. Каталогизация, Git commit и наличие файла не подтверждают авторство или правообладание. Для каждого материала отдельно фиксируются источник, автор, правообладатель (если установлены), лицензия и разрешения на хранение, изменение и распространение. Неизвестные значения остаются `unknown`/`null`.
+
+Общая лицензия на содержимое репозитория не назначена. Корневые `LICENSE` и `NOTICE` отсутствуют намеренно: библиотека содержит разнородные материалы с разными авторами и условиями. Наличие ссылки, публичность GitHub или legacy-поле `source_type` не являются разрешением на повторное использование.
+
+Текущая модель и правила: `research/phase-3.3-library-governance.md`, `research/phase-3.3-source-and-rights-policy.md`, `research/phase-3.3-licensing-decision.md`, `research/phase-3.3-skills-usage.md`. Актуальный машинный реестр: `research/library-materials-registry.json`. Документы и реестр Phase 3.2 сохранены как исторический этап.
+
+Для генерации и проверки актуального реестра используй `py scripts/library_registry.py --build --check`.

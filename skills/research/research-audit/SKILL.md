@@ -9,7 +9,7 @@ metadata:
   subcategory: technology
   display_name: Аудит внешних решений и источников
   summary: Проверяет Skills, GitHub-проекты, MCP, библиотеки, фреймворки и публикации по первоисточникам и единым критериям.
-  source_type: internal
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: draft

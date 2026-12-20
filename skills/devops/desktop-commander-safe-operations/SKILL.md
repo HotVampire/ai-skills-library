@@ -9,7 +9,7 @@ metadata:
   subcategory: "local-automation"
   display_name: "Безопасная работа через Desktop Commander"
   summary: "Организует безопасную локальную работу агента через Desktop Commander: осмотр, разрешённые пути, аккуратные операции, тесты и проверка Git."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

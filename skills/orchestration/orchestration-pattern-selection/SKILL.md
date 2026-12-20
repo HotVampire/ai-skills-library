@@ -9,7 +9,7 @@ metadata:
   subcategory: "architecture"
   display_name: "Выбор архитектуры оркестрации агентов"
   summary: "Выбирает минимально достаточную модель оркестрации — от одного исполнителя до stateful graph и supervisor-worker."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

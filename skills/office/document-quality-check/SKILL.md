@@ -9,7 +9,7 @@ metadata:
   subcategory: quality
   display_name: Проверка документов по источнику и требованиям
   summary: Проверяет DOCX, XLSX и PPTX по исходной методичке, примерам и критериям пользователя без самовольного расширения требований.
-  source_type: internal
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: draft

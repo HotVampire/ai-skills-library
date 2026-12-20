@@ -9,7 +9,7 @@ metadata:
   subcategory: "integrations"
   display_name: "Проектирование и подключение API"
   summary: "Интегрирует API и webhooks через контракт, безопасную авторизацию, идемпотентность, retry policy, лимиты и диагностику."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

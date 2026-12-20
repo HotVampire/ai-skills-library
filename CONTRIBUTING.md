@@ -62,13 +62,18 @@
 
 ## Copyright, provenance and attribution
 
-- Record origin, source URL, specific upstream file/version, rightsholder only when confirmed, and the nature of any modifications.
-- A public GitHub repository or public documentation page does not automatically permit copying or redistribution.
-- Inspect the exact `LICENSE`, `NOTICE`, file headers, and licence scope before copying or adapting third-party material. Do not transfer a code licence to documentation or the reverse.
-- Do not assign one project licence to all materials without confirmation from the rightsholder. Do not create `LICENSE` or `NOTICE` on assumption.
-- Maintain `research/content-provenance-registry.json`; run `py scripts/provenance_audit.py --build --check` and the full repository audit.
-- The provenance registry validates traceability and coverage only; it is not proof of ownership or legal clearance.
-- If origin, permission, or licence is unknown, do not copy the material and explicitly record `Unknown / Unverified` or an absent licence.
+AI Skills Library is a personal knowledge collection. Do not claim authorship or rights in material merely because it is catalogued, stored locally or committed to Git.
+
+- Preserve the original author, copyright holder, source URL and licence as separate facts. Unknown values stay unknown.
+- Check the exact upstream repository, file/folder, version and LICENSE/NOTICE. A repository root licence does not automatically cover every contributed file.
+- Do not use source_type: internal as an authorship or permission marker. The legacy field is set to unknown; the current provenance registry defaults to unknown unless evidence is recorded.
+- Keep the source URL and licence URL in separate fields. A link is not a licence or storage permission.
+- Separate storage, modification, redistribution, commercial-use and derivative-work permissions.
+- Do not apply a future project-wide licence to third-party Skills, prompts, articles, images, examples or code.
+- If a useful item has unknown rights, preserve the reference and review note; do not remove it automatically or mark it public domain.
+- The current register is research/library-materials-registry.json; run py scripts/library_registry.py --build --check and the full repository audit.
+- research/content-provenance-registry.json and scripts/provenance_audit.py are a Phase 3.2 historical snapshot/tool. Do not regenerate the snapshot for current governance.
+- The registry validates technical traceability, not legal rights or title.
 
 ## Проверки
 
@@ -78,7 +83,7 @@
     py -m unittest discover -s tests -v
     py scripts/audit_repo.py --full
     py scripts/audit_repo.py --full --json
-    py scripts/provenance_audit.py --check
+    py scripts/library_registry.py --check --json
     git diff --check
 
 ## Проверка обновлений и оценки

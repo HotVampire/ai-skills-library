@@ -9,7 +9,7 @@ metadata:
   subcategory: "deployment"
   display_name: "Подготовка релиза и безопасный деплой"
   summary: "Управляет подготовкой релиза и деплоя с checklist, health checks, backup, rollback, CI и минимизацией риска production изменений."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

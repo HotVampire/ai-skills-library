@@ -9,7 +9,7 @@ metadata:
   subcategory: coordination
   display_name: Приём и декомпозиция задач
   summary: Преобразует запрос в краткий исполнимый план с критериями приёмки, уровнем риска и ограничениями.
-  source_type: internal
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: draft

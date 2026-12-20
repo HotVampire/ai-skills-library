@@ -9,7 +9,7 @@ metadata:
   subcategory: "skill-engineering"
   display_name: "Создание и валидация Agent Skills"
   summary: "Создаёт совместимые Agent Skills с обязательными name/description, progressive disclosure, проверкой структуры, источников и безопасности."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

@@ -406,6 +406,12 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="Validate registry against repository files")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable result")
     args = parser.parse_args()
+    if args.build or args.check:
+        parser.error(
+            "This is the frozen Phase 3.2 heuristic registry tool. "
+            "Do not rebuild or use it for current provenance decisions; "
+            "use scripts/library_registry.py instead."
+        )
     if args.build:
         payload = build_registry()
         REGISTRY_PATH.parent.mkdir(parents=True, exist_ok=True)

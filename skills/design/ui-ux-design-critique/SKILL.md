@@ -9,7 +9,7 @@ metadata:
   subcategory: "ui-ux"
   display_name: "Проектирование и критика UI/UX"
   summary: "Ведёт дизайн от исследования и пользовательского сценария до интерфейсной концепции, критики, доступности и handoff разработчику."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

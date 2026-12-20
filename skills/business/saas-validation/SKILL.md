@@ -9,7 +9,7 @@ metadata:
   subcategory: "product"
   display_name: "Проверка SaaS-идеи и продуктовой гипотезы"
   summary: "Проверяет SaaS-гипотезу до разработки: проблема, аудитория, конкуренты, спрос, MVP, монетизация, юнит-экономика и риски."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

@@ -9,7 +9,7 @@ metadata:
   subcategory: "testing"
   display_name: "Оценка и тестирование ИИ-агентов"
   summary: "Создаёт повторяемые тесты для Skills и агентов: датасет сценариев, acceptance criteria, trace review, safety cases и human review."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"

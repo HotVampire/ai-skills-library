@@ -9,7 +9,7 @@ metadata:
   subcategory: "testing"
   display_name: "Планирование тестирования и тест-дизайн"
   summary: "Преобразует требования и риски в тестовые сценарии: positive, negative, boundary, regression, API, UI и acceptance checks."
-  source_type: "internal"
+  source_type: unknown
   source_url: ""
   upstream_repository: ""
   status: "draft"
