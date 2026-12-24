@@ -57,6 +57,9 @@
 | repository-quality-audit | Комплексная проверка структуры, кода, тестов и CI |
 | github-actions-engineering | Проектирование и аудит GitHub Actions |
 | repository-security-audit | Secrets, dependencies и software supply chain |
+| mail-triage | Разбор ограниченной выборки писем по действиям, срокам и приоритету |
+| email-to-apple-reminders | Преобразование подтверждённых действий из писем в предлагаемые напоминания |
+| daily-reminders-planning | Распределение задач Reminders по доступному дню без дублирования событий Calendar |
 
 ## Контроль согласованности
 - Названия Skills должны совпадать с metadata.id и именами папок.

@@ -2,7 +2,7 @@
 
 > Автоматически сгенерированный индекс. Не редактируй вручную; обнови исходную карточку и запусти scripts/build_catalog.py.
 
-**Записей:** 40 · Skills: 25 · Агенты: 12 · Интеграции: 3
+**Записей:** 43 · Skills: 28 · Агенты: 12 · Интеграции: 3
 
 ## Skills
 
@@ -25,6 +25,9 @@
 | [Технические расчёты и независимая проверка](skills/math-physics/technical-calculation-check/SKILL.md) | math-physics | draft | unassessed | — | unknown | 2026-12-18 |
 | [Проверка документов по источнику и требованиям](skills/office/document-quality-check/SKILL.md) | office | draft | unassessed | — | unknown | 2026-12-18 |
 | [Выбор архитектуры оркестрации агентов](skills/orchestration/orchestration-pattern-selection/SKILL.md) | orchestration | draft | unassessed | — | unknown | 2026-12-18 |
+| [Перенос задач из писем в Apple Reminders](skills/personal/email-to-apple-reminders/SKILL.md) | personal | draft | unassessed | — | unknown | 2026-12-24 |
+| [Планирование дня по Apple Reminders](skills/personal/daily-reminders-planning/SKILL.md) | personal | draft | unassessed | — | unknown | 2026-12-24 |
+| [Разбор и распределение писем](skills/personal/mail-triage/SKILL.md) | personal | draft | unassessed | — | unknown | 2026-12-24 |
 | [Финансовое моделирование и денежные потоки](skills/personal-finance/financial-modeling/SKILL.md) | personal-finance | draft | unassessed | — | unknown | 2026-12-18 |
 | [Аудит безопасности MCP-серверов](skills/quality/mcp-server-security-review/SKILL.md) | quality | draft | unassessed | — | unknown | 2026-12-18 |
 | [Аудит безопасности репозитория и цепочки поставок](skills/quality/repository-security-audit/SKILL.md) | quality | draft | unassessed | — | unknown | — |

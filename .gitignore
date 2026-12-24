@@ -27,3 +27,6 @@ research/_downloads/
 ~$*.docx
 ~$*.xlsx
 ~$*.pptx
+
+# Local Apple workflow settings; never commit account or planning preferences
+/skills/personal/local-private/

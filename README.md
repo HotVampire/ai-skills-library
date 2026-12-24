@@ -2,7 +2,7 @@
 
 Персональная библиотека переносимых Agent Skills, профилей ролей, интеграций и инженерных правил для работы с задачами и программными проектами.
 
-> **State as of 2026-12-20:** Phase 2, Phase 3, and Phase 3.1 were published in `b9e315c`; Phase 3.2 was published in `c57e8e4`. Phase 3.3 establishes personal-library provenance and source-rights governance. The catalogue contains 25 Skills, 12 role profiles, and 3 integration cards. All Skills remain `draft` because behavioral evaluation in a target Agent Runtime has not been run.
+> **State as of 2026-12-24:** Phase 2, Phase 3, and Phase 3.1 were published in `b9e315c`; Phase 3.2 was published in `c57e8e4`. Phase 3.3 establishes personal-library provenance and source-rights governance. The catalogue contains 28 Skills (25 general and 3 personal workflow Skills), 12 role profiles, and 3 integration cards. All Skills remain `draft` because behavioral evaluation in a target Agent Runtime has not been run.
 
 ## Принципы
 
@@ -92,10 +92,10 @@ GitHub Actions выполняет read-only проверку с contents: read �
 
 ## Текущее содержимое
 
-- 25 внутренних Skills: core, research, Python/Web/API, Git/GitHub, design, Office, QA/security, DevOps/CI, education, business/finance and writing.
+- 28 Skills: 25 general Skills across core, research, development, design, Office, QA/security, DevOps, education, business/finance and writing; plus 3 personal workflow Skills for mail triage, Apple Reminders and daily planning.
 - 12 профилей: координатор, руководители направлений, исполнители и проверяющие. Это шаблоны, а не постоянно работающие агенты.
 - 3 интеграции: Desktop Commander, GitHub connector, TinyFish browser automation. Cards describe only confirmed scope.
-- 25 evaluation smoke scenarios authored; all execution_status not_run.
+- 28 evaluation smoke scenarios authored; all execution_status not_run.
 - Research: внешние каталоги Skills/MCP/frameworks, Git/GitHub, supply chain, научные работы и maintenance recommendations.
 
 ## Ограничения

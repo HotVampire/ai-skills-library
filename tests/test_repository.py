@@ -119,8 +119,9 @@ class RepositoryStructureTests(unittest.TestCase):
     def test_each_skill_has_one_well_formed_evaluation_scenario(self):
         self.assertEqual(audit_repo.check_evaluations(), [])
         payload = load_json((ROOT / "evaluations" / "skill-scenarios.json").read_text(encoding="utf-8"))
-        self.assertEqual(payload["counts"]["skills"], 25)
-        self.assertEqual(payload["counts"]["not_run"], 25)
+        skill_count = sum(record["kind"] == "skill" for record in build_catalog.collect_records())
+        self.assertEqual(payload["counts"]["skills"], skill_count)
+        self.assertEqual(payload["counts"]["not_run"], len(payload["scenarios"]))
         self.assertTrue(all(item["execution_status"] == "not_run" for item in payload["scenarios"]))
 
     def test_github_actions_yaml_preserves_on_key(self):
@@ -310,15 +311,17 @@ class PersonalLibraryProvenanceTests(unittest.TestCase):
 
     def test_catalogue_records_are_separate_from_files_and_external_links(self):
         payload = library_registry.build_registry()
-        self.assertEqual(payload["record_counts"]["catalogue_items"], 40)
-        self.assertEqual(len(payload["catalogue_items"]), 40)
+        expected_catalogue_count = len(build_catalog.collect_records())
+        self.assertEqual(payload["record_counts"]["catalogue_items"], expected_catalogue_count)
+        self.assertEqual(len(payload["catalogue_items"]), expected_catalogue_count)
         self.assertEqual(len(payload["file_records"]), payload["record_counts"]["files"])
         self.assertNotEqual(
             payload["catalogue_items"][0]["record_id"],
             payload["catalogue_items"][0]["file_path"],
         )
         skill_items = [x for x in payload["catalogue_items"] if x["item_kind"] == "skill"]
-        self.assertEqual(len(skill_items), 25)
+        expected_skill_count = sum(record["kind"] == "skill" for record in build_catalog.collect_records())
+        self.assertEqual(len(skill_items), expected_skill_count)
         self.assertTrue(all(x["origin_type"] == "unknown" for x in skill_items))
         self.assertTrue(all(x["material_category"] == "unknown" for x in skill_items))
         self.assertTrue(all(x["original_author"] is None for x in skill_items))
@@ -445,7 +448,8 @@ class PersonalLibraryProvenanceTests(unittest.TestCase):
 
     def test_all_skill_frontmatter_no_longer_claims_internal_origin(self):
         paths = sorted((ROOT / "skills").rglob("SKILL.md"))
-        self.assertEqual(len(paths), 25)
+        expected_skill_count = sum(record["kind"] == "skill" for record in build_catalog.collect_records())
+        self.assertEqual(len(paths), expected_skill_count)
         for path in paths:
             front, _ = build_catalog.parse_front_matter(path)
             with self.subTest(skill=path.parent.name):
@@ -456,8 +460,9 @@ class PersonalLibraryProvenanceTests(unittest.TestCase):
     def test_new_registry_is_valid_and_preserves_phase_3_2_snapshot(self):
         errors, stats = library_registry.check_registry()
         self.assertEqual(errors, [])
-        self.assertEqual(stats["catalogue_items"], 40)
-        self.assertEqual(stats["unknown_catalogue_items"], 40)
+        expected_catalogue_count = len(build_catalog.collect_records())
+        self.assertEqual(stats["catalogue_items"], expected_catalogue_count)
+        self.assertEqual(stats["unknown_catalogue_items"], expected_catalogue_count)
         legacy = load_json((ROOT / "research" / "content-provenance-registry.json").read_text(encoding="utf-8"))
         self.assertEqual(legacy["schema_version"], 1)
         self.assertEqual(len(legacy["records"]), 161)
@@ -468,7 +473,7 @@ class PersonalLibraryProvenanceTests(unittest.TestCase):
         )
         self.assertEqual(
             current_registry["repository"]["generation_base_commit"],
-            "c57e8e4b5efbf23702e3077e3eae14a1e3ceef8b",
+            library_registry.git_output("rev-parse", "HEAD").strip(),
         )
 
 

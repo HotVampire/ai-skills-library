@@ -2,7 +2,7 @@
   "schema_version": 1,
   "description": "Machine-readable catalogue generated from Markdown front matter.",
   "counts": {
-    "skill": 25,
+    "skill": 28,
     "agent": 12,
     "integration": 3
   },
@@ -1933,6 +1933,200 @@
         "risk_level": "medium"
       },
       "path": "skills/orchestration/orchestration-pattern-selection/SKILL.md"
+    },
+    {
+      "id": "email-to-apple-reminders",
+      "kind": "skill",
+      "category": "personal",
+      "subcategory": "email-workflow",
+      "display_name": "Перенос задач из писем в Apple Reminders",
+      "summary": "Выделяет только явные задачи из писем, проверяет дубли и готовит напоминания для Apple Reminders с минимальным контекстом.",
+      "source_type": "unknown",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": null,
+      "priority": "high",
+      "pricing": "unknown",
+      "last_checked": "2026-12-24",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"unknown\",\"external_runtime\":\"unknown\",\"local_gui_cli\":\"recommended\"}",
+      "security_review_status": "not_reviewed",
+      "security_risk_level": "high",
+      "tags": [
+        "personal",
+        "email",
+        "reminders",
+        "icloud",
+        "tasks"
+      ],
+      "evidence": [
+        {
+          "title": "Add a reminder from another app on Mac",
+          "url": "https://support.apple.com/en-ie/guide/reminders/remn1f735fdc/7.0/mac/27",
+          "checked_on": "2026-12-24",
+          "notes": "Apple documents creating a reminder from a selected item and retaining an app link where supported; this does not establish a general Mail API."
+        },
+        {
+          "title": "Set up iCloud for Reminders on all your devices",
+          "url": "https://support.apple.com/en-tm/guide/icloud/mmbf52194b5a/icloud",
+          "checked_on": "2026-12-24",
+          "notes": "Apple documents Reminders availability across Mac and iPhone when signed into the same Apple Account and Reminders is enabled in iCloud."
+        }
+      ],
+      "name": "Перенос задач из писем в Apple Reminders",
+      "skill_name": "email-to-apple-reminders",
+      "description": "Extract explicit action items from authorized email content and prepare or create deduplicated Apple Reminders with supported dates and source links. Use for email-to-task workflows; never assume mail or iCloud access.",
+      "license": "unknown",
+      "compatibility_text": "Creating reminders requires a separately verified tool or user action. Apple Reminders and iCloud are not connected by this Skill.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "unknown",
+        "external_runtime": "unknown",
+        "local_gui_cli": "recommended"
+      },
+      "security": {
+        "review_status": "not_reviewed",
+        "risk_level": "high"
+      },
+      "path": "skills/personal/email-to-apple-reminders/SKILL.md"
+    },
+    {
+      "id": "daily-reminders-planning",
+      "kind": "skill",
+      "category": "personal",
+      "subcategory": "daily-planning",
+      "display_name": "Планирование дня по Apple Reminders",
+      "summary": "Распределяет подтверждённые задачи по дню без перегрузки, сохраняя Reminders источником задач и Calendar представлением расписания.",
+      "source_type": "unknown",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": null,
+      "priority": "high",
+      "pricing": "unknown",
+      "last_checked": "2026-12-24",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"unknown\",\"external_runtime\":\"unknown\",\"local_gui_cli\":\"recommended\"}",
+      "security_review_status": "not_reviewed",
+      "security_risk_level": "medium",
+      "tags": [
+        "personal",
+        "daily-planning",
+        "reminders",
+        "calendar",
+        "icloud"
+      ],
+      "evidence": [
+        {
+          "title": "Use reminders in Calendar on Mac",
+          "url": "https://support.apple.com/en-by/guide/calendar/icl873b9a527/16.0/mac/26",
+          "checked_on": "2026-12-24",
+          "notes": "Apple documents showing scheduled Reminders in Calendar; all-day reminders appear in the all-day area and timed reminders at their scheduled time."
+        },
+        {
+          "title": "Create custom Smart Lists in Reminders on Mac",
+          "url": "https://support.apple.com/en-mide/guide/reminders/remnfec66479/mac",
+          "checked_on": "2026-12-24",
+          "notes": "Apple documents Smart List filters including tags, date, time, priority, flag and list, with updated iCloud Reminders caveats."
+        }
+      ],
+      "name": "Планирование дня по Apple Reminders",
+      "skill_name": "daily-reminders-planning",
+      "description": "Turn a bounded list of user-approved tasks into a realistic daily plan using Apple Reminders dates, times, and priorities. Use for day planning and workload distribution; do not create calendar events or change reminders without confirmation.",
+      "license": "unknown",
+      "compatibility_text": "Requires a user-provided task list or separately verified Reminders tool. Scheduled Reminders display in Calendar depends on Apple OS/account configuration.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "unknown",
+        "external_runtime": "unknown",
+        "local_gui_cli": "recommended"
+      },
+      "security": {
+        "review_status": "not_reviewed",
+        "risk_level": "medium"
+      },
+      "path": "skills/personal/daily-reminders-planning/SKILL.md"
+    },
+    {
+      "id": "mail-triage",
+      "kind": "skill",
+      "category": "personal",
+      "subcategory": "email-workflow",
+      "display_name": "Разбор и распределение писем",
+      "summary": "Сортирует разрешённую выборку писем и предлагает следующий шаг, сохраняя краткость и не меняя почтовый ящик без согласования.",
+      "source_type": "unknown",
+      "source_url": null,
+      "upstream_repository": null,
+      "status": "draft",
+      "tier": "unassessed",
+      "rating": null,
+      "rating_rationale": null,
+      "priority": "high",
+      "pricing": "unknown",
+      "last_checked": "2026-12-24",
+      "last_activity": null,
+      "github_stars": "",
+      "github_forks": "",
+      "compatibility_matrix": "{\"agent_skills\":\"supported\",\"chatgpt_native\":\"manual-loading\",\"chatgpt_connector\":\"unknown\",\"mcp_client\":\"unknown\",\"external_runtime\":\"unknown\",\"local_gui_cli\":\"recommended\"}",
+      "security_review_status": "not_reviewed",
+      "security_risk_level": "high",
+      "tags": [
+        "personal",
+        "email",
+        "triage",
+        "privacy"
+      ],
+      "evidence": [
+        {
+          "title": "Mark emails to revisit later in Mail on Mac",
+          "url": "https://support.apple.com/en-euro/guide/mail/mlhlp1052/16.0/mac/27",
+          "checked_on": "2026-12-24",
+          "notes": "Apple documents flags and follow-up suggestions in Mail. This supports native user workflows, not third-party or agent mailbox access."
+        }
+      ],
+      "name": "Разбор и распределение писем",
+      "skill_name": "mail-triage",
+      "description": "Triage a user-authorized, bounded set of email messages by urgency, requested action, deadline, and follow-up. Use when the user asks to organize or review email; do not assume mailbox access or perform mailbox changes.",
+      "license": "unknown",
+      "compatibility_text": "Requires user-supplied messages or a separately verified mail tool with explicitly scoped permissions. No account is connected by this Skill.",
+      "github": {
+        "stars": null,
+        "forks": null
+      },
+      "compatibility": {
+        "agent_skills": "supported",
+        "chatgpt_native": "manual-loading",
+        "chatgpt_connector": "unknown",
+        "mcp_client": "unknown",
+        "external_runtime": "unknown",
+        "local_gui_cli": "recommended"
+      },
+      "security": {
+        "review_status": "not_reviewed",
+        "risk_level": "high"
+      },
+      "path": "skills/personal/mail-triage/SKILL.md"
     },
     {
       "id": "financial-modeling",
